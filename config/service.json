@@ -79,34 +79,38 @@
       "upstream": "https://github.com/OFA-Sys/OFA",
       "license": "Apache-2.0",
       "adapter": "ofa",
-      "enabled": false,
+      "enabled": true,
       "python": "${CAPTION_LAB_ROOT}/envs/ofa/Scripts/python.exe",
       "repo_dir": "${CAPTION_LAB_ROOT}/repos/OFA",
       "model_dir": "${CAPTION_LAB_ROOT}/models/ofa-cn-caption-base",
-      "required_files": ["caption_cn_base.pt", "BERT_CN_dict/dict.txt"],
+      "required_files": ["caption_cn_base.pt", "BERT_CN_dict/dict.txt", "BERT_CN_dict/vocab.txt"],
       "device": "cpu",
       "max_new_tokens": 40,
+      "num_beams": 8,
+      "no_repeat_ngram_size": 3,
       "languages": ["zh"],
       "tasks": ["caption"],
       "aliases": ["ofa-cn"],
-      "notes": "Weights staged; upstream OFA runtime (fairseq/timm/opencv) not part of release 0.1.0"
+      "notes": "Chinese image captioning; ~160M params; upstream OFA modeling code via built-in fairseq compat layer"
     },
     "ofa-cn-large": {
       "title": "OFA-CN caption large (Chinese, PyTorch)",
       "upstream": "https://github.com/OFA-Sys/OFA",
       "license": "Apache-2.0",
       "adapter": "ofa",
-      "enabled": false,
+      "enabled": true,
       "python": "${CAPTION_LAB_ROOT}/envs/ofa/Scripts/python.exe",
       "repo_dir": "${CAPTION_LAB_ROOT}/repos/OFA",
       "model_dir": "${CAPTION_LAB_ROOT}/models/ofa-cn-caption-large",
-      "required_files": ["caption_cn_large.pt", "BERT_CN_dict/dict.txt"],
+      "required_files": ["caption_cn_large.pt", "BERT_CN_dict/dict.txt", "BERT_CN_dict/vocab.txt"],
       "device": "cpu",
       "max_new_tokens": 40,
+      "num_beams": 8,
+      "no_repeat_ngram_size": 3,
       "languages": ["zh"],
       "tasks": ["caption"],
       "aliases": ["ofa-cn-large-zh"],
-      "notes": "Weights staged; upstream OFA runtime (fairseq/timm/opencv) not part of release 0.1.0"
+      "notes": "Chinese image captioning; ~443M params; upstream OFA modeling code via built-in fairseq compat layer"
     }
   }
 }

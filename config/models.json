@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "zCaption-LF model manifest: four runnable english image-captioning models (Florence-2 base/large, BLIP base/large) and two staged chinese OFA-CN models. Files are downloaded from the dedicated ModelScope repositories PassByYou888/<repo>; weights are never committed to Git.",
+  "description": "zCaption-LF model manifest: six runnable image-captioning models - four English models (Florence-2 base/large, BLIP base/large) and two Chinese OFA-CN models (base/large, enabled via the built-in inference-only fairseq compatibility layer). Files are downloaded from the dedicated ModelScope repositories PassByYou888/<repo>; weights are never committed to Git.",
   "default_source": "modelscope",
   "sources": {
     "modelscope": {
@@ -349,11 +349,11 @@
       "title": "OFA-CN caption base (Chinese, PyTorch)",
       "license": "Apache-2.0",
       "adapter": "ofa",
-      "enabled": false,
+      "enabled": true,
       "used_by": [
         "ofa"
       ],
-      "runtime_required": false,
+      "runtime_required": true,
       "dest": "models/ofa-cn-caption-base",
       "upstream": "https://github.com/OFA-Sys/OFA",
       "sources": {
@@ -393,18 +393,18 @@
           "weight": false
         }
       ],
-      "notes": "Weights staged; upstream OFA runtime (fairseq/timm/opencv) not part of release 0.1.0"
+      "notes": "Chinese image captioning; about 160M params (ResNet101); enabled in 0.2.0; upstream OFA modeling code loaded from repos/OFA via built-in inference-only fairseq compat layer"
     },
     {
       "name": "ofa-cn-large",
       "title": "OFA-CN caption large (Chinese, PyTorch)",
       "license": "Apache-2.0",
       "adapter": "ofa",
-      "enabled": false,
+      "enabled": true,
       "used_by": [
         "ofa"
       ],
-      "runtime_required": false,
+      "runtime_required": true,
       "dest": "models/ofa-cn-caption-large",
       "upstream": "https://github.com/OFA-Sys/OFA",
       "sources": {
@@ -444,7 +444,7 @@
           "weight": false
         }
       ],
-      "notes": "Weights staged; upstream OFA runtime (fairseq/timm/opencv) not part of release 0.1.0"
+      "notes": "Chinese image captioning; about 443M params (ResNet152); enabled in 0.2.0; upstream OFA modeling code loaded from repos/OFA via built-in inference-only fairseq compat layer"
     }
   ]
 }
