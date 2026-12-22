@@ -1,0 +1,35 @@
+# Build outputs and generated files
+Binary/
+Temp/
+logs/
+deploy/*.dll
+*.exe
+*.dll
+*.dcu
+*.ppu
+*.o
+*.or
+*.compiled
+*.lps
+*.local
+backup/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Local data roots if placed inside the checkout
+data/
+models/
+envs/
+repos/
+.env
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+*.swp
+.vscode/
+.idea/
