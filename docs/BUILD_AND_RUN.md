@@ -1,0 +1,126 @@
+# Build and Run Guide (Windows x64)
+
+This guide walks a fresh checkout to a verified caption call and to the three Pascal demos. Commands are PowerShell; pick any data root folder.
+
+## 1. Prerequisites
+
+- Windows x64.
+- Python 3.10+ on the host for the service process and standard-library tools (verification used Python 3.13).
+- A separate Python 3.11 interpreter and virtual environment for model workers.
+- Git, and optionally Lazarus/FPC 3.2.2 (`lazbuild`) plus the Z core library compiler configuration for the Pascal demos.
+- The four LingoFuse native DLLs from a LingoFuse distribution directory.
+- Around 13 GB of free disk space for all six model directories (about 5 GB if you download only the four runnable models).
+
+## 2. Set the data root
+
+```powershell
+$env:CAPTION_LAB_ROOT = (Join-Path (Get-Location) 'data')
+New-Item -ItemType Directory -Force -Path $env:CAPTION_LAB_ROOT | Out-Null
+```
+
+`captionlf/config.py` resolves `CAPTION_LAB_ROOT` from the environment first, then `data_root` in `config/service.json`, then `<repo>\data`. The shipped `service.json` has no machine-specific `data_root`, so set the variable or add a `data_root` entry to your local copy pointing at the same folder.
+
+## 3. Download and verify models
+
+```powershell
+python download_models.py
+python scripts\download_models.py --check --hash
+```
+
+Expected summary: 6 complete models, 45 files, 0 missing, 0 bad, 11.8 GB. The four runnable models are `florence-2-base`, `florence-2-large`, `blip-base`, `blip-large`; the two OFA-CN entries are downloaded for staging and disabled at runtime.
+
+## 4. Create the Python 3.11 worker environment
+
+```powershell
+py -3.11 -m venv "$env:CAPTION_LAB_ROOT\envs\florence"
+& "$env:CAPTION_LAB_ROOT\envs\florence\Scripts\python.exe" -m pip install --upgrade pip
+& "$env:CAPTION_LAB_ROOT\envs\florence\Scripts\python.exe" -m pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+& "$env:CAPTION_LAB_ROOT\envs\florence\Scripts\python.exe" -m pip install -r requirements\worker-caption-py311.txt
+& "$env:CAPTION_LAB_ROOT\envs\florence\Scripts\python.exe" -c "import torch, transformers, timm, einops, PIL; print(torch.__version__, transformers.__version__)"
+```
+
+Then check `config/service.json`: the `models.<id>.python` values must point to your interpreter (default `${CAPTION_LAB_ROOT}/envs/florence/Scripts/python.exe`) and the `model_dir` values to `${CAPTION_LAB_ROOT}/models/<directory>`. Both match the layout produced by `download_models.py`.
+
+## 5. Put the LingoFuse DLLs in place
+
+```powershell
+.\scripts\fetch_runtime.ps1 -Source "<LingoFuse binary directory>"
+```
+
+This copies `LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll` and `mimalloc-redirect.dll` into `deploy\` (for the Python service and smoke test) and `Binary\` (for the Pascal demos). The DLLs are intentionally not committed.
+
+## 6. Self-test the service in-process
+
+```powershell
+$env:HF_HUB_OFFLINE = "1"; $env:TRANSFORMERS_OFFLINE = "1"; $env:PYTHONIOENCODING = "utf-8"
+& "$env:CAPTION_LAB_ROOT\envs\florence\Scripts\python.exe" -X utf8 caption_lf_service.py --selftest --image demos\assets\park_dog.jpg --model florence-2-base --task caption
+```
+
+Expected: `ok: true`, caption `A woman walking her dogs through the woods.`, `device: cpu`.
+
+## 7. Start the resident service and smoke-test over LingoFuse
+
+```powershell
+.\scripts\start_service.ps1 -Background -LogFile logs\caption_service_stdout.log
+```
+
+The script uses `CAPTION_LF_PYTHON` if set, otherwise searches common Python install paths (including the system drive's `Python314`..`Python311` folders) and the `python` command on `PATH`. You can also start it explicitly with any Python 3.10+ interpreter:
+
+```powershell
+Start-Process -FilePath "<python.exe>" -ArgumentList '-X','utf8','caption_lf_service.py' -WorkingDirectory (Get-Location) -WindowStyle Hidden
+```
+
+Wait for `listening on ipc:caption` in the log, then:
+
+```powershell
+python tests\lf_client_smoke.py ipc:caption demos\assets\park_dog.jpg
+```
+
+Expected final line: `SMOKE PASS`. The script exercises `caption.info`, `caption.list_models`, Florence-2-base `caption` and `more_detailed`, and BLIP-base `caption`. Add `--shutdown-server` to stop the service after the test. Service logs are appended to `logs\caption_service.log`.
+
+## 8. Build the Pascal client and demos
+
+Client units under `clients\pascal\` can be compiled directly with FPC 3.2.2 on `PATH` (no LCL needed):
+
+```powershell
+fpc -Mobjfpc -Sh -Fu"clients\pascal" -Fu"clients\pascal\lf" -FU"Temp\dcu\client" clients\pascal\Caption.Facade.pas
+```
+
+All three demos are built with Lazarus `lazbuild` (LCL is required for 1504 and 1505):
+
+```powershell
+.\scripts\build_pascal_demo.ps1
+```
+
+Expected outputs: `Binary\_1503_zCaption_CLI.exe`, `Binary\_1504_zCaption_Studio.exe`, `Binary\_1505_zCaption_Compare.exe`. If `lazbuild` is not on `PATH`, pass `-Lazbuild <path>` or set `LAZBUILD`; the script also checks the standard Lazarus folder on the system drive.
+
+## 9. Run the demos
+
+```powershell
+cd Binary
+.\_1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
+```
+
+The CLI attaches to an already running service (or starts one), prints `caption[model / task]: ...`, inference and wall time, and writes `_1503_zCaption_CLI_result.json` and `_1503_zCaption_CLI_run.log` next to the executable. Use `--model blip-base --task detailed` to see the `UNSUPPORTED_TASK` error path.
+
+Window demos support manual use and `--auto` mode:
+
+```powershell
+.\_1504_zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --shot=studio.png --json=studio.json --log=studio.log
+.\_1505_zCaption_Compare.exe --auto --image=..\demos\assets\park_dog.jpg --shot=compare.png --json=compare.json --log=compare.log
+```
+
+Both also auto-start the service if it is not running (`Caption.Service.Manager` runs `caption_lf_service.py` with the Python interpreter configured in `config/service.json`). Run them from `Binary\` so sibling DLLs and `..\demos\assets` resolve.
+
+## 10. Troubleshooting
+
+- **`MODEL_MISSING` or `model_incomplete`**: run `python scripts\download_models.py --check`; the model directory name must match `config/service.json`.
+- **`python_missing`**: `models.<id>.python` does not exist; fix the venv path.
+- **`IMAGE_NOT_FOUND`**: relative paths are resolved by the service process working directory, not the client's; pass an absolute path or run from the repository root.
+- **Service appears dead after a demo exits**: older clients sent `caption.shutdown` on exit; this release keeps the service running and only detaches. The manager probes for 4,000 ms before deciding to start a new process.
+- **Florence-2 worker exits at import**: confirm Python 3.11, Transformers 4.46.3, `timm` and `einops`; check `logs\caption_service.log` for the worker trace.
+- **No screenshot in `--auto` mode**: the window must be shown once; the demo captures itself after all rows finish, then saves the JSON and exits.
+
+## 11. Clean up temporary files
+
+Generated folders (`Binary\`, `Temp\`, `logs\`, `__pycache__\`, `*.pyc`) are ignored by Git and can be deleted at any time. Model directories under `CAPTION_LAB_ROOT` are outside the repository.

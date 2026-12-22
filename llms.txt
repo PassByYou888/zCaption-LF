@@ -1,0 +1,31 @@
+# zCaption-LF
+
+> Local image-to-caption service: photo in, one plain-language sentence out. No OCR, no chat LLM, no cloud call.
+
+- Repository: https://github.com/PassByYou888/zCaption-LF
+- Version: 0.1.0
+- License: Apache-2.0
+- Language: English documentation and demo UI
+
+## Summary
+
+zCaption-LF wraps small open image-captioning models (Microsoft Florence-2 base/large, Salesforce BLIP base/large, plus two staged Chinese OFA-CN checkpoints) behind a LingoFuse service (`App Caption`, endpoint `ipc:caption`) with a Python 3.11 + PyTorch CPU worker and a six-unit Pascal client. Three real Lazarus/FPC demos ship with screenshots: CLI 1503, Studio 1504, Compare 1505.
+
+## Quick facts
+
+- Models: 6 ModelScope repositories under PassByYou888, 45 files, 12,686,784,304 bytes (11.82 GiB), all with manifest SHA-256 in `config/models.json`.
+- Download: `python download_models.py` then `python scripts/download_models.py --check --hash`.
+- Service: `python caption_lf_service.py --selftest --image demos/assets/park_dog.jpg --model florence-2-base --task caption`.
+- API: `caption.info`, `caption.health`, `caption.list_models`, `caption.caption`, `caption.ping`, `caption.bye`, `caption.shutdown`.
+- Tasks: `caption`, `detailed`, `more_detailed` (Florence-2); `caption` only for BLIP.
+- Verified result on the sample photo: `A woman walking her dogs through the woods.` (Florence-2-base, about 2.7-3.0 s per image on CPU).
+- Build demos: `scripts/fetch_runtime.ps1 -Source <LingoFuse binary directory>` then `scripts/build_pascal_demo.ps1`.
+- Not verified: GPU/CUDA, Linux, macOS, Delphi, OFA-CN runtime (disabled in 0.1.0).
+
+## Files
+
+- `README.md` / `README_en.md` — main English README with verified results, dependency notes, code statistics, demo screenshots and author info.
+- `docs/API.md`, `docs/MODELS.md`, `docs/DEPENDENCIES.md`, `docs/BUILD_AND_RUN.md`, `docs/DEMOS.md`
+- `clients/pascal/README.md`, `demos/README.md`, `demos/LEDGER.md`
+- `THIRD_PARTY_NOTICES.md`, `LICENSES/`, `LICENSE`, `PLATFORM_COMPATIBILITY.md`
+- `source-data/` — sanitized verification evidence (logs, result JSON, manifests, screenshot manifests).
