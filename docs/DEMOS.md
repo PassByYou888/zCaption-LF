@@ -1,6 +1,6 @@
 # Demo Guide
 
-Three Pascal demos exercise the LingoFuse service over `ipc:caption` on real photos. They share the six `Caption.*.pas` client units and `demos/common/CaptionDemo.Kit.pas`; each demo project references `../common` through its `.lpi`, so it can be opened and built directly in Lazarus. In 0.2.0 the CLI and Studio demos can select the Chinese `ofa-cn-base` model; Chinese captions are returned in UTF-8 and rendered by LCL without extra font setup.
+Three Pascal demos exercise the LingoFuse service over `ipc:caption` on real photos. They share the six `Caption.*.pas` client units and `demos/common/CaptionDemo.Kit.pas`; each demo project references `../common` through its `.lpi`, so it can be opened and built directly in Lazarus. The CLI and Studio demos can select the Chinese `ofa-cn-base` model, and every model id including `mplug-cn-base` can be passed through `--model`; Chinese captions are returned in UTF-8 and rendered by LCL without extra font setup.
 
 Build all three:
 
@@ -19,7 +19,7 @@ Runtime assumptions: the resident service is already listening on `ipc:caption` 
   ```powershell
   .\_1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
   ```
-- Options: `--image=<file>` (required), `--model=<id>` (default `florence-2-base`; use `ofa-cn-base` or `ofa-cn-large` for Chinese), `--task=caption|detailed|more_detailed` (default `caption`), `--base=<repo root>`, `--endpoint=ipc:caption`, `--no-start` (attach only, never launch the service), `--info` (print service info and the model table), `--json=<path>`, `--log=<path>`.
+- Options: `--image=<file>` (required), `--model=<id>` (default `ofa-cn-base`; use `ofa-cn-base`, `ofa-cn-large`, `mplug-cn-base` for Chinese, or an English id such as `florence-2-base` / `blip-base`), `--task=caption|detailed|more_detailed` (default `caption`), `--base=<repo root>`, `--endpoint=ipc:caption`, `--no-start` (attach only, never launch the service), `--info` (print service info and the model table), `--json=<path>`, `--log=<path>`.
 - Observed on the verification machine (English, 0.1.0 evidence): `A woman walking her dogs through the woods.` in 2.96 s inference / 2.98 s wall. The attached terminal-style evidence image is rendered from the real run log at `source-data/demo/1503_zCaption_CLI_run.log`.
 - Observed Chinese run (0.2.0): `--model=ofa-cn-base --task=caption` → `带着狗狗去旅行`, inference 5.90 s / wall 5.94 s; result and log in `source-data/demo/1503_zCaption_CLI_zh_result.json` / `_zh_run.log`; terminal-style screenshot `demos/screenshots/1503_pascal_cli_zh.jpg`.
 - Result shape: see `source-data/demo/1503_zCaption_CLI_result.json`.
@@ -27,7 +27,7 @@ Runtime assumptions: the resident service is already listening on `ipc:caption` 
 ## 1504 — zCaption Studio
 
 - Project: `demos/_1504_zCaption_Studio/zCaption_Studio.lpi` → `Binary/_1504_zCaption_Studio.exe`
-- Purpose: one-click LCL window. Left: photo card with **Open image...**, two sample buttons and the decoded photo preview. Right: **Caption settings** (model chips `Florence-2-base`, `BLIP-base`, `OFA-CN-base` and granularity chips `caption`, `detailed`, `more_detailed`; BLIP and OFA-CN allow `caption` only), **Describe** button, caption result card, metrics (inference, round trip, image size), **Save JSON** button and status line. All text is at least 12 pt; the window is 1280 x 860.
+- Purpose: one-click LCL window. Left: photo card with **Open image...**, two sample buttons and the decoded photo preview. Right: **Caption settings** (model chips `Florence-2-base`, `BLIP-base`, `OFA-CN-base` and granularity chips `caption`, `detailed`, `more_detailed`; BLIP and OFA-CN allow `caption` only. Other configured models, including `mplug-cn-base`, can be requested through the CLI `--model` switch), **Describe** button, caption result card, metrics (inference, round trip, image size), **Save JSON** button and status line. All text is at least 12 pt; the window is 1280 x 860.
 - Manual use: click a sample photo or **Open image...**, choose a granularity, click **Describe**; the sentence appears in the result card and the status line reports the model and timing.
 - Automation switches: `--auto` (load sample, run the selected task, capture the window, save JSON, exit), `--image=<file>`, `--model=<id>`, `--task=caption|detailed|more_detailed` (default `caption`), `--shot=<png path>`, `--json=<path>`, `--log=<path>`, `--endpoint=...`.
 - Observed (English, 0.1.0 evidence): Park dogs photo, Florence-2-base, `caption`; caption `A woman walking her dogs through the woods.`, inference 2.73 s; screenshot `demos/screenshots/1504_pascal_studio.jpg`.

@@ -9,7 +9,7 @@ This guide walks a fresh checkout to a verified caption call and to the three Pa
 - A separate Python 3.11 interpreter and virtual environment for model workers.
 - Git, and optionally Lazarus/FPC 3.2.2 (`lazbuild`) plus the Z core library compiler configuration for the Pascal demos.
 - The four LingoFuse native DLLs from a LingoFuse distribution directory.
-- Around 13 GB of free disk space for all six model directories (about 5 GB if you download only the four English models).
+- Around 14 GB of free disk space for all seven model directories (about 5 GB if you download only the four English models).
 
 ## 2. Set the data root
 
@@ -27,7 +27,7 @@ python download_models.py
 python scripts\download_models.py --check --hash
 ```
 
-Expected summary: 6 complete models, 45 files, 0 missing, 0 bad, 11.8 GB. All six models are enabled in 0.2.0: `florence-2-base`, `florence-2-large`, `blip-base`, `blip-large` (English) and `ofa-cn-base`, `ofa-cn-large` (Chinese).
+Expected summary: 7 complete models, 51 files, 0 missing, 0 bad, 13.6 GB. All seven models are enabled: `florence-2-base`, `florence-2-large`, `blip-base`, `blip-large` (English) and `ofa-cn-base`, `ofa-cn-large`, `mplug-cn-base` (Chinese). The default model is `ofa-cn-base`.
 
 ## 4. Create the Python 3.11 worker environment
 
@@ -56,6 +56,20 @@ py -3.11 -m venv "$env:CAPTION_LAB_ROOT\envs\ofa"
 ```
 
 No real fairseq install is needed: `src/captionlf/workers/_ofa_compat.py` supplies the inference-only compatibility layer that imports the upstream `models/ofa/ofa.py`. The `ofa-cn-base` and `ofa-cn-large` entries in `config/service.json` already point to `${CAPTION_LAB_ROOT}/envs/ofa/Scripts/python.exe` and `${CAPTION_LAB_ROOT}/repos/OFA`.
+
+## 4c. Create the Python 3.11 mPLUG worker environment
+
+The Chinese mPLUG base model uses a third Python 3.11 environment (`envs/mplug`) with ModelScope 1.40.3 and its vision dependencies:
+
+```powershell
+py -3.11 -m venv "$env:CAPTION_LAB_ROOT\envs\mplug"
+& "$env:CAPTION_LAB_ROOT\envs\mplug\Scripts\python.exe" -m pip install --upgrade pip
+& "$env:CAPTION_LAB_ROOT\envs\mplug\Scripts\python.exe" -m pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+& "$env:CAPTION_LAB_ROOT\envs\mplug\Scripts\python.exe" -m pip install -r requirements\worker-mplug-py311.txt
+& "$env:CAPTION_LAB_ROOT\envs\mplug\Scripts\python.exe" -c "from modelscope.models.multi_modal.mplug_for_all_tasks import MPlugForAllTasks; print('mplug ok')"
+```
+
+The worker calls `MPlugForAllTasks` directly instead of importing the full ModelScope pipeline, so `open_clip`, `opencv` and `librosa` are installed explicitly as listed in `requirements\worker-mplug-py311.txt`. The `mplug-cn-base` entry in `config/service.json` points to `${CAPTION_LAB_ROOT}/envs/mplug/Scripts/python.exe` and `${CAPTION_LAB_ROOT}/models/mplug-image-captioning-coco-base-zh`.
 
 ## 5. Put the LingoFuse DLLs in place
 
@@ -100,13 +114,13 @@ python tests\lf_client_smoke.py ipc:caption demos\assets\park_dog.jpg
 
 Expected final line: `SMOKE PASS`. The script exercises `caption.info`, `caption.list_models`, Florence-2-base `caption` and `more_detailed`, and BLIP-base `caption`. Add `--shutdown-server` to stop the service after the test. Service logs are appended to `logs\caption_service.log`.
 
-To test all six models including Chinese output against the running service:
+To test all seven models including Chinese output against the running service:
 
 ```powershell
 python tests\all_models_smoke.py ipc:caption --json-out source-data\demo\all_models_cpu.json
 ```
 
-Expected final line: `ALL_MODELS_SMOKE PASS (16/16)` (Florence-2 base/large, BLIP base/large, OFA-CN base/large). The first call to each model includes its cold-load time.
+Expected final line: `ALL_MODELS_SMOKE PASS (18/18)` (Florence-2 base/large, BLIP base/large, OFA-CN base/large, mPLUG base). The first call to each model includes its cold-load time.
 
 ## 8. Build the Pascal client and demos
 
@@ -131,7 +145,7 @@ cd Binary
 .\_1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
 ```
 
-The CLI attaches to an already running service (or starts one), prints `caption[model / task]: ...`, inference and wall time, and writes `_1503_zCaption_CLI_result.json` and `_1503_zCaption_CLI_run.log` next to the executable. Use `--model ofa-cn-base --task caption` for a Chinese caption (for example `带着狗狗去旅行`), or `--model blip-base --task detailed` to see the `UNSUPPORTED_TASK` error path.
+The CLI attaches to an already running service (or starts one), prints `caption[model / task]: ...`, inference and wall time, and writes `_1503_zCaption_CLI_result.json` and `_1503_zCaption_CLI_run.log` next to the executable. Use `--model ofa-cn-base --task caption` or `--model mplug-cn-base --task caption` for a Chinese caption (for example `带着狗狗去旅行`), or `--model blip-base --task detailed` to see the `UNSUPPORTED_TASK` error path.
 
 Window demos support manual use and `--auto` mode:
 

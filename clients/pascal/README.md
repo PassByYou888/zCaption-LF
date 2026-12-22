@@ -29,7 +29,7 @@ begin
       WriteLn('service unavailable: ', F.LastMessage);
       Halt(1);
     end;
-    // Uses the default model (florence-2-base) and task (caption).
+    // Uses the default model (ofa-cn-base) and task (caption).
     WriteLn(F.Describe('park_dog.jpg', '', ''));
     // Or ask for the detailed sentence and inspect timings:
     R := F.DescribeEx('park_dog.jpg', 'florence-2-base', 'detailed');

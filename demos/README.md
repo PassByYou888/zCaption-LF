@@ -1,6 +1,6 @@
 # zCaption-LF Pascal Demos
 
-Three Lazarus/FPC demos live here. They call the Python service through LingoFuse (`ipc:caption`) using the client units copied into `common/` and the LingoFuse bindings in `common/`. The CLI and Studio demos can select `ofa-cn-base` to get Chinese captions (for example `带着狗狗去旅行`).
+Three Lazarus/FPC demos live here. They call the Python service through LingoFuse (`ipc:caption`) using the client units copied into `common/` and the LingoFuse bindings in `common/`. The CLI and Studio demos can select `ofa-cn-base` or `mplug-cn-base` to get Chinese captions (for example `带着狗狗去旅行`).
 
 - `_1503_zCaption_CLI/` — console demo (project `zCaption_CLI.lpi`, output `Binary/_1503_zCaption_CLI.exe`).
 - `_1504_zCaption_Studio/` — one-click LCL Studio window (project `zCaption_Studio.lpi`, output `Binary/_1504_zCaption_Studio.exe`).

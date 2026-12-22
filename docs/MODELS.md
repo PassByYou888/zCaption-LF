@@ -42,16 +42,22 @@ All model weights live outside the Git repository and are downloaded from six pu
   - Files: 4 files, 5,634,232,559 bytes (5,373.2 MiB).
   - Main weight: `caption_cn_large.pt`, 5,633,959,868 bytes, SHA-256 `36d5709bfb264e037d0fa8c6e3019ad78fe1b284140a548c84bfb7c26518cdab`.
 
-Total: 6 repositories, 45 model files, 12,686,784,304 bytes (11.82 GiB). Every file has its byte size and SHA-256 recorded in `config/models.json`.
+- `PassByYou888/mplug-image-captioning-coco-base-zh` → local directory `models/mplug-image-captioning-coco-base-zh`
+  - Upstream: `damo/mplug_image-captioning_coco_base_zh`, Apache-2.0. Role: Chinese image captioning base, about 453M parameters, one Chinese sentence out without OCR or an LLM. **Enabled**: worker `src/captionlf/workers/mplug.py` loads `MPlugForAllTasks` from `envs/mplug` Python 3.11 and preprocesses images at 384x384 with CLIP normalization plus an empty Chinese question prompt.
+  - Files: 6 model files, 1,879,613,641 bytes (1,792.5 MiB): `pytorch_model.bin`, `config.yaml`, `config_bert.json`, `configuration.json`, `vocab.txt`, `LICENSE`.
+  - Main weight: `pytorch_model.bin`, 1,879,489,988 bytes, SHA-256 `94d46e549248224d6fc2705f7327242662cc3d2d1ae91163dcc0ba5000e04570`.
+
+Total: 7 repositories, 51 model files, 14,566,397,945 bytes (13.57 GiB). Every file has its byte size and SHA-256 recorded in `config/models.json`.
 
 ## Mapping to service model ids
 
-- `florence-2-base` → `PassByYou888/Florence-2-base-ft` (enabled, preloaded, default)
+- `florence-2-base` → `PassByYou888/Florence-2-base-ft` (enabled, loaded on demand)
 - `florence-2-large` → `PassByYou888/Florence-2-large-ft` (enabled, loaded on demand)
 - `blip-base` → `PassByYou888/blip-image-captioning-base` (enabled, loaded on demand)
 - `blip-large` → `PassByYou888/blip-image-captioning-large` (enabled, loaded on demand)
-- `ofa-cn-base` → `PassByYou888/ofa-cn-caption-base` (enabled in 0.2.0, Chinese, loaded on demand)
-- `ofa-cn-large` → `PassByYou888/ofa-cn-caption-large` (enabled in 0.2.0, Chinese, loaded on demand)
+- `ofa-cn-base` → `PassByYou888/ofa-cn-caption-base` (enabled, Chinese, preloaded, default)
+- `ofa-cn-large` → `PassByYou888/ofa-cn-caption-large` (enabled, Chinese, loaded on demand)
+- `mplug-cn-base` → `PassByYou888/mplug-image-captioning-coco-base-zh` (enabled, Chinese, loaded on demand)
 
 ## Download and verify
 
@@ -69,9 +75,9 @@ python scripts\download_models.py --check --hash
 
 ## Verified status
 
-On the verification machine the full `--check --hash` run reported 6/6 complete models, 45 files, 0 missing files, 0 bad files, 12,686,784,304 bytes in total. The captured log is stored at `source-data/models/models_check.log`.
+The latest full `--check --hash` run reported 7/7 complete models, 51 files, 0 missing files, 0 bad files, 14,566,397,945 bytes in total. The captured log is stored at `source-data/models/models_check_7.log` (the earlier six-model run is `models_check.log`).
 
-In 0.2.0 all six models were exercised on real photos through the running service by `tests/all_models_smoke.py`: 16/16 calls passed. The two OFA-CN models returned Chinese sentences (`带着狗狗去旅行`, `可爱的狗狗，让你爱不释手` for base; `美丽的女人和她的狗`, `可爱狗狗项链，让你的爱` for large on the two demo photos). Evidence: `source-data/demo/all_models_cpu.log` and `all_models_cpu.json`.
+All seven models were exercised on real photos through the running service by `tests/all_models_smoke.py`: 18/18 calls passed. The Chinese models returned Chinese sentences (`带着狗狗去旅行` and `可爱的狗狗，让你爱不释手` for OFA-CN base; `美丽的女人和她的狗` and `可爱狗狗项链，让你的爱` for OFA-CN large; `一个穿着黑色衬衫和牛仔裤的女人带着两只狗在树林里散步` and `一只棕色的狗站在人行道上。` for mPLUG). Evidence: `source-data/demo/all_models_7_cpu.log` and `all_models_7_cpu.json` (earlier six-model run in `all_models_cpu.*`).
 
 ## Not included in this release
 
@@ -84,4 +90,5 @@ In 0.2.0 all six models were exercised on real photos through the running servic
 - Florence-2: MIT — `LICENSES/Florence-2-MIT.txt`
 - BLIP: BSD-3-Clause — `LICENSES/BLIP-BSD-3-Clause.txt`
 - OFA: Apache-2.0 — `LICENSES/OFA-Apache-2.0.txt`
+- mPLUG: Apache-2.0 — `LICENSES/mPLUG-Apache-2.0.txt`
 - Mirror repositories claim no new copyright over the weights; redistributions must keep upstream license files and attribution.

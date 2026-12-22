@@ -42,9 +42,9 @@ No parameters. Returns the service summary.
 - `version` — service version, for this release `"0.2.0"`
 - `protocol` — `1`
 - `app` — LingoFuse application name (`"Caption"`)
-- `default_model` — `"florence-2-base"`
-- `models_total` — number of configured model entries (6)
-- `models_ready` — list of model ids whose worker is currently loaded (for example `["florence-2-base"]`)
+- `default_model` — `"ofa-cn-base"`
+- `models_total` — number of configured model entries (7)
+- `models_ready` — list of model ids whose worker is currently loaded (for example `["ofa-cn-base"]`)
 - `uptime_s`, `caption_count`, `fail_count` — runtime counters
 - `python` — worker host Python version string
 
@@ -54,11 +54,11 @@ Same fields as `caption.info`, plus `models`: an object keyed by model id with t
 
 ### caption.list_models
 
-No parameters. Returns `{"models": [...], "default": "florence-2-base"}`. Each row contains:
+No parameters. Returns `{"models": [...], "default": "ofa-cn-base"}`. Each row contains:
 
-- `id` — `florence-2-base`, `florence-2-large`, `blip-base`, `blip-large`, `ofa-cn-base`, `ofa-cn-large`
+- `id` — `florence-2-base`, `florence-2-large`, `blip-base`, `blip-large`, `ofa-cn-base`, `ofa-cn-large`, `mplug-cn-base`
 - `title`, `upstream`, `license`, `languages`, `tasks`, `device`, `notes`
-- `enabled` — whether the model is allowed to run (all six entries are enabled in 0.2.0)
+- `enabled` — whether the model is allowed to run (all seven entries are enabled)
 - `python_ok` — worker Python path exists
 - `model_ok` — all required model files are present
 - `running` — worker process is alive
@@ -70,22 +70,22 @@ No parameters. Returns `{"models": [...], "default": "florence-2-base"}`. Each r
 Parameters:
 
 - `image` (required, string) — path to a local image readable by Pillow (JPEG, PNG, BMP, WEBP, and other Pillow formats). Relative paths are resolved against the service process working directory. The Pascal client expands short paths before sending; passing a relative path that exists for both sides is fine when both share the same working directory.
-- `model` (optional, string) — model id or alias. Defaults to `default_model` (`florence-2-base`). Aliases include `florence2`, `florence`, `florence-2`, `blip`, `blip-large-en`, `ofa-cn`, `ofa-cn-large-zh`.
-- `task` (optional, string) — `caption` (default), `detailed`, `more_detailed`. Florence-2 supports all three; BLIP and OFA-CN models support `caption` only.
+- `model` (optional, string) — model id or alias. Defaults to `default_model` (`ofa-cn-base`). Aliases include `florence2`, `florence`, `florence-2`, `blip`, `blip-large-en`, `ofa-cn`, `ofa-cn-large-zh`, `mplug`, `mplug-cn`, `mplug-zh`.
+- `task` (optional, string) — `caption` (default), `detailed`, `more_detailed`. Florence-2 supports all three; BLIP, OFA-CN and mPLUG models support `caption` only.
 - `max_new_tokens` (optional, integer) — output length cap clamped to 8..512; defaults come from `config/service.json` (96 for Florence-2, 40 for BLIP and OFA-CN).
 
 Result `data` fields:
 
-- `caption` — the generated sentence(s), English for Florence-2/BLIP, Chinese for OFA-CN
+- `caption` — the generated sentence(s), English for Florence-2/BLIP, Chinese for OFA-CN and mPLUG
 - `model`, `task`, `device` — resolved values (`device` is `cpu` in verified runs)
 - `elapsed_ms` — model inference time inside the worker
 - `wall_ms` — full service-side round trip, including a cold model load if this was the first call
 - `image_width`, `image_height` — source image dimensions
 - `max_new_tokens` — effective cap
-- `language`, `num_beams` — optional fields returned by the OFA-CN worker (`"zh"` and the effective beam count)
+- `language`, `num_beams` — optional fields returned by the OFA-CN or mPLUG worker (`"zh"` and the effective beam count where applicable)
 
 
-If a model worker is stopped, the service starts it on demand. The first call after service start includes model loading time; `florence-2-base` normally becomes ready during preload.
+If a model worker is stopped, the service starts it on demand. The first call after service start includes model loading time; `ofa-cn-base` normally becomes ready during preload.
 
 ### caption.ping
 
