@@ -3,7 +3,7 @@ param(
   [switch]$Clean
 )
 # Build the three Pascal LCL/FPC demos with Lazarus lazbuild.
-# Outputs go to Binary\_1503_zCaption_CLI.exe, _1504_zCaption_Studio.exe and _1505_zCaption_Compare.exe.
+# Outputs go to Binary\zCaption_CLI.exe, zCaption_Studio.exe and zCaption_Compare.exe.
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 if (-not $Lazbuild) {
@@ -30,7 +30,7 @@ foreach ($name in $runtime) {
   $dst = Join-Path $Root ('Binary\' + $name)
   if ((Test-Path -LiteralPath $src) -and (-not (Test-Path -LiteralPath $dst))) { Copy-Item -LiteralPath $src -Destination $dst -Force }
 }
-foreach ($name in @('_1503_zCaption_CLI.exe', '_1504_zCaption_Studio.exe', '_1505_zCaption_Compare.exe')) {
+foreach ($name in @('zCaption_CLI.exe', 'zCaption_Studio.exe', 'zCaption_Compare.exe')) {
   $exe = Join-Path $Root ('Binary\' + $name)
   if (-not (Test-Path -LiteralPath $exe)) { throw "Expected output missing: $exe" }
   $item = Get-Item -LiteralPath $exe

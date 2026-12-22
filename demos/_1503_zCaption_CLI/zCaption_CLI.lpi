@@ -9,8 +9,67 @@
       <UseAppBundle Value="False"/>
       <ResourceType Value="res"/>
     </General>
-    <BuildModes Count="1">
-      <Item1 Name="default" Default="True"/>
+    <BuildModes Count="2">
+        <Item1 Name="Release" Default="True">
+            <CompilerOptions>
+                <Version Value="11"/>
+                <PathDelim Value="\"/>
+                <Target>
+                    <Filename Value="..\..\Binary\zCaption_CLI"/>
+                </Target>
+                <SearchPaths>
+                    <IncludeFiles Value="$(ProjOutDir)"/>
+                    <OtherUnitFiles Value="..\common"/>
+                    <UnitOutputDirectory Value="..\..\Temp\dcu\zCaption_CLI"/>
+                </SearchPaths>
+                <CodeGeneration>
+                    <Optimizations>
+                        <OptimizationLevel Value="3"/>
+                    </Optimizations>
+                </CodeGeneration>
+                <Linking>
+                    <Debugging>
+                        <GenerateDebugInfo Value="False"/>
+                        <StripSymbols Value="True"/>
+                    </Debugging>
+                    <Options>
+                        <Win32>
+                            <GraphicApplication Value="False"/>
+                        </Win32>
+                    </Options>
+                </Linking>
+            </CompilerOptions>
+        </Item1>
+        <Item2 Name="Debug">
+            <CompilerOptions>
+                <Version Value="11"/>
+                <PathDelim Value="\"/>
+                <Target>
+                    <Filename Value="..\..\Binary\zCaption_CLI"/>
+                </Target>
+                <SearchPaths>
+                    <IncludeFiles Value="$(ProjOutDir)"/>
+                    <OtherUnitFiles Value="..\common"/>
+                    <UnitOutputDirectory Value="..\..\Temp\dcu\zCaption_CLI"/>
+                </SearchPaths>
+                <CodeGeneration>
+                    <Optimizations>
+                        <OptimizationLevel Value="0"/>
+                    </Optimizations>
+                </CodeGeneration>
+                <Linking>
+                    <Debugging>
+                        <GenerateDebugInfo Value="True"/>
+                        <StripSymbols Value="False"/>
+                    </Debugging>
+                    <Options>
+                        <Win32>
+                            <GraphicApplication Value="False"/>
+                        </Win32>
+                    </Options>
+                </Linking>
+            </CompilerOptions>
+        </Item2>
     </BuildModes>
     <RunParams>
       <FormatVersion Value="2"/>
@@ -31,26 +90,31 @@
     </Units>
   </ProjectOptions>
   <CompilerOptions>
-    <Version Value="11"/>
-    <PathDelim Value="\"/>
-    <Target>
-      <Filename Value="..\..\Binary\_1503_zCaption_CLI"/>
-    </Target>
-    <SearchPaths>
-      <OtherUnitFiles Value="..\common"/>
-      <UnitOutputDirectory Value="..\..\Temp\dcu\_1503_zCaption_CLI"/>
-    </SearchPaths>
-    <Linking>
-      <Options>
-        <Win32>
-          <GraphicApplication Value="False"/>
-        </Win32>
-      </Options>
-    </Linking>
-    <Parsing>
-      <SyntaxOptions>
-        <SyntaxMode Value="Delphi"/>
-      </SyntaxOptions>
-    </Parsing>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <Target>
+          <Filename Value="..\..\Binary\zCaption_CLI"/>
+      </Target>
+      <SearchPaths>
+          <IncludeFiles Value="$(ProjOutDir)"/>
+          <OtherUnitFiles Value="..\common"/>
+          <UnitOutputDirectory Value="..\..\Temp\dcu\zCaption_CLI"/>
+      </SearchPaths>
+      <CodeGeneration>
+          <Optimizations>
+              <OptimizationLevel Value="3"/>
+          </Optimizations>
+      </CodeGeneration>
+      <Linking>
+          <Debugging>
+              <GenerateDebugInfo Value="False"/>
+              <StripSymbols Value="True"/>
+          </Debugging>
+          <Options>
+              <Win32>
+                  <GraphicApplication Value="False"/>
+              </Win32>
+          </Options>
+      </Linking>
   </CompilerOptions>
 </CONFIG>

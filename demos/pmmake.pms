@@ -1,0 +1,54 @@
+# ===========================================================================
+# zCaption-LF Pascal demo build script (Pascal Make / pmmake)
+#
+#   pmmake demos\pmmake.pms
+#   pmmake demos\pmmake.pms --build --mode=Release
+#
+# Generates or corrects the three Lazarus demo projects (.lpi) and can build
+# them through lazbuild.  All paths are relative to this script's folder, so
+# the repository stays relocatable.
+# ===========================================================================
+
+defaults begin
+  optimize    = 2;
+  debuginfo   = off;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  emitpaths   = off;
+  scan        = off;
+end
+
+# Console CLI demo (code-created service UI; no LCL forms).
+discover '_1503_zCaption_CLI' begin
+  depth    = 1;
+  kinds    = lpi;
+  missing  = generate;
+  existing = correct;
+  kind     = console;
+  unitpath = 'common';
+  output   = '..\Binary';
+  intdir   = '..\..\Temp\dcu\${project}';
+end
+
+# Studio and Compare are LCL demos with code-created forms.
+discover '_1504_zCaption_Studio' begin
+  depth    = 1;
+  kinds    = lpi;
+  missing  = generate;
+  existing = correct;
+  kind     = lcl;
+  unitpath = 'common';
+  output   = '..\Binary';
+  intdir   = '..\..\Temp\dcu\${project}';
+end
+
+discover '_1505_zCaption_Compare' begin
+  depth    = 1;
+  kinds    = lpi;
+  missing  = generate;
+  existing = correct;
+  kind     = lcl;
+  unitpath = 'common';
+  output   = '..\Binary';
+  intdir   = '..\..\Temp\dcu\${project}';
+end

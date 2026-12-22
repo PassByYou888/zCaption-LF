@@ -9,15 +9,15 @@ Build all three:
 .\scripts\build_pascal_demo.ps1
 ```
 
-Runtime assumptions: the resident service is already listening on `ipc:caption` (the demos attach and, if needed, start `caption_lf_service.py` using `config/service.json`); the four DLLs are next to the executables in `Binary\`. Relative image paths are resolved against the repository root when the service is started by the manager, and against the current directory for the client's local existence check, so run from `Binary\` with `..\demos\assets\...` or from the repository root with `Binary\_1503_zCaption_CLI.exe --image=demos\assets\...`.
+Runtime assumptions: the resident service is already listening on `ipc:caption` (the demos attach and, if needed, start `caption_lf_service.py` using `config/service.json`); the four DLLs are next to the executables in `Binary\`. Relative image paths are resolved against the repository root when the service is started by the manager, and against the current directory for the client's local existence check, so run from `Binary\` with `..\demos\assets\...` or from the repository root with `Binary\zCaption_CLI.exe --image=demos\assets\...`.
 
 ## 1503 — zCaption CLI
 
-- Project: `demos/_1503_zCaption_CLI/zCaption_CLI.lpi` → `Binary/_1503_zCaption_CLI.exe`
+- Project: `demos/_1503_zCaption_CLI/zCaption_CLI.lpi` → `Binary/zCaption_CLI.exe`
 - Purpose: console call; one model, one task, one image; prints the caption and timings; writes a result JSON and a run log.
 - Typical invocation:
   ```powershell
-  .\_1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
+  .\zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
   ```
 - Options: `--image=<file>` (required), `--model=<id>` (default `ofa-cn-base`; use `ofa-cn-base`, `ofa-cn-large`, `mplug-cn-base` for Chinese, or an English id such as `florence-2-base` / `blip-base`), `--task=caption|detailed|more_detailed` (default `caption`), `--base=<repo root>`, `--endpoint=ipc:caption`, `--no-start` (attach only, never launch the service), `--info` (print service info and the model table), `--json=<path>`, `--log=<path>`.
 - Observed on the verification machine (English, 0.1.0 evidence): `A woman walking her dogs through the woods.` in 2.96 s inference / 2.98 s wall. The attached terminal-style evidence image is rendered from the real run log at `source-data/demo/1503_zCaption_CLI_run.log`.
@@ -26,7 +26,7 @@ Runtime assumptions: the resident service is already listening on `ipc:caption` 
 
 ## 1504 — zCaption Studio
 
-- Project: `demos/_1504_zCaption_Studio/zCaption_Studio.lpi` → `Binary/_1504_zCaption_Studio.exe`
+- Project: `demos/_1504_zCaption_Studio/zCaption_Studio.lpi` → `Binary/zCaption_Studio.exe`
 - Purpose: one-click LCL window. Left: photo card with **Open image...**, two sample buttons and the decoded photo preview. Right: **Caption settings** (model chips `Florence-2-base`, `BLIP-base`, `OFA-CN-base` and granularity chips `caption`, `detailed`, `more_detailed`; BLIP and OFA-CN allow `caption` only. Other configured models, including `mplug-cn-base`, can be requested through the CLI `--model` switch), **Describe** button, caption result card, metrics (inference, round trip, image size), **Save JSON** button and status line. All text is at least 12 pt; the window is 1280 x 860.
 - Manual use: click a sample photo or **Open image...**, choose a granularity, click **Describe**; the sentence appears in the result card and the status line reports the model and timing.
 - Automation switches: `--auto` (load sample, run the selected task, capture the window, save JSON, exit), `--image=<file>`, `--model=<id>`, `--task=caption|detailed|more_detailed` (default `caption`), `--shot=<png path>`, `--json=<path>`, `--log=<path>`, `--endpoint=...`.
@@ -35,7 +35,7 @@ Runtime assumptions: the resident service is already listening on `ipc:caption` 
 
 ## 1505 — zCaption Compare
 
-- Project: `demos/_1505_zCaption_Compare/zCaption_Compare.lpi` → `Binary/_1505_zCaption_Compare.exe`
+- Project: `demos/_1505_zCaption_Compare/zCaption_Compare.lpi` → `Binary/zCaption_Compare.exe`
 - Purpose: one photo, three rows, one click:
   1. Florence-2-base · `caption` (one short sentence)
   2. Florence-2-base · `detailed` (richer sentence)

@@ -7,10 +7,10 @@ program zCaption_CLI;
   beyond the four LingoFuse runtime DLLs next to the exe.
 
   Usage:
-    _1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg
-    _1503_zCaption_CLI.exe --image=photo.jpg --model=blip-base
-    _1503_zCaption_CLI.exe --image=photo.jpg --model=florence-2-base --task=detailed
-    _1503_zCaption_CLI.exe --info          only print service info + model table
+    zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg
+    zCaption_CLI.exe --image=photo.jpg --model=blip-base
+    zCaption_CLI.exe --image=photo.jpg --model=florence-2-base --task=detailed
+    zCaption_CLI.exe --info          only print service info + model table
     options: --base=<repo root>  --endpoint=ipc:caption  --no-start
              --json=<result.json>  --log=<run.log>
 

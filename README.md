@@ -77,16 +77,17 @@ The seven ModelScope repositories are `PassByYou888/Florence-2-base-ft`, `PassBy
 7. **Fetch the LingoFuse runtime DLLs and build the Pascal demos.**
    ```powershell
    .\scripts\fetch_runtime.ps1 -Source "<LingoFuse binary directory>"
-   .\scripts\build_pascal_demo.ps1
+   pmmake demos\pmmake.pms --build --mode=Release   # Pascal Make: generate/correct .lpi and build
+   .\scripts\build_pascal_demo.ps1                 # direct lazbuild wrapper
    ```
-   Outputs: `Binary\_1503_zCaption_CLI.exe`, `Binary\_1504_zCaption_Studio.exe`, `Binary\_1505_zCaption_Compare.exe`.
+   Outputs: `Binary\zCaption_CLI.exe`, `Binary\zCaption_Studio.exe`, `Binary\zCaption_Compare.exe`.
 8. **Run the demos.** Run from the repository root so relative paths resolve identically for the client and the service.
    ```powershell
-   .\Binary\_1503_zCaption_CLI.exe --image=demos\assets\park_dog.jpg --model=florence-2-base --task=caption
-   .\Binary\_1503_zCaption_CLI.exe --image=demos\assets\park_dog.jpg --model=ofa-cn-base --task=caption
-   .\Binary\_1504_zCaption_Studio.exe --auto --image=demos\assets\park_dog.jpg --model=florence-2-base --shot=studio.png --json=studio.json
-   .\Binary\_1504_zCaption_Studio.exe --auto --image=demos\assets\park_dog.jpg --model=ofa-cn-base --shot=studio_zh.png --json=studio_zh.json
-   .\Binary\_1505_zCaption_Compare.exe --auto --image=demos\assets\park_dog.jpg --shot=compare.png --json=compare.json
+   .\Binary\zCaption_CLI.exe --image=demos\assets\park_dog.jpg --model=florence-2-base --task=caption
+   .\Binary\zCaption_CLI.exe --image=demos\assets\park_dog.jpg --model=ofa-cn-base --task=caption
+   .\Binary\zCaption_Studio.exe --auto --image=demos\assets\park_dog.jpg --model=florence-2-base --shot=studio.png --json=studio.json
+   .\Binary\zCaption_Studio.exe --auto --image=demos\assets\park_dog.jpg --model=ofa-cn-base --shot=studio_zh.png --json=studio_zh.json
+   .\Binary\zCaption_Compare.exe --auto --image=demos\assets\park_dog.jpg --shot=compare.png --json=compare.json
    ```
 
 Detailed build and run notes: `docs/BUILD_AND_RUN.md`. Demos: `docs/DEMOS.md` and `demos/README.md`.

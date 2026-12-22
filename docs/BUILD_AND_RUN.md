@@ -130,19 +130,25 @@ Client units under `clients\pascal\` can be compiled directly with FPC 3.2.2 on 
 fpc -Mobjfpc -Sh -Fu"clients\pascal" -Fu"clients\pascal\lf" -FU"Temp\dcu\client" clients\pascal\Caption.Facade.pas
 ```
 
-All three demos are built with Lazarus `lazbuild` (LCL is required for 1504 and 1505):
+All three demo projects are generated/corrected by Pascal Make (`demos\pmmake.pms`):
+
+```powershell
+pmmake demos\pmmake.pms --build --mode=Release
+```
+
+The equivalent direct lazbuild wrapper is `scripts\build_pascal_demo.ps1` (LCL is required for 1504 and 1505):
 
 ```powershell
 .\scripts\build_pascal_demo.ps1
 ```
 
-Expected outputs: `Binary\_1503_zCaption_CLI.exe`, `Binary\_1504_zCaption_Studio.exe`, `Binary\_1505_zCaption_Compare.exe`. If `lazbuild` is not on `PATH`, pass `-Lazbuild <path>` or set `LAZBUILD`; the script also checks the standard Lazarus folder on the system drive.
+Expected outputs: `Binary\zCaption_CLI.exe`, `Binary\zCaption_Studio.exe`, `Binary\zCaption_Compare.exe`. If `lazbuild` is not on `PATH`, pass `-Lazbuild <path>` or set `LAZBUILD`; the script also checks the standard Lazarus folder on the system drive.
 
 ## 9. Run the demos
 
 ```powershell
 cd Binary
-.\_1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
+.\zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
 ```
 
 The CLI attaches to an already running service (or starts one), prints `caption[model / task]: ...`, inference and wall time, and writes `_1503_zCaption_CLI_result.json` and `_1503_zCaption_CLI_run.log` next to the executable. Use `--model ofa-cn-base --task caption` or `--model mplug-cn-base --task caption` for a Chinese caption (for example `带着狗狗去旅行`), or `--model blip-base --task detailed` to see the `UNSUPPORTED_TASK` error path.
@@ -150,9 +156,9 @@ The CLI attaches to an already running service (or starts one), prints `caption[
 Window demos support manual use and `--auto` mode:
 
 ```powershell
-.\_1504_zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --shot=studio.png --json=studio.json --log=studio.log
-.\_1504_zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --model=ofa-cn-base --shot=studio_zh.png --json=studio_zh.json --log=studio_zh.log
-.\_1505_zCaption_Compare.exe --auto --image=..\demos\assets\park_dog.jpg --shot=compare.png --json=compare.json --log=compare.log
+.\zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --shot=studio.png --json=studio.json --log=studio.log
+.\zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --model=ofa-cn-base --shot=studio_zh.png --json=studio_zh.json --log=studio_zh.log
+.\zCaption_Compare.exe --auto --image=..\demos\assets\park_dog.jpg --shot=compare.png --json=compare.json --log=compare.log
 ```
 
 Both also auto-start the service if it is not running (`Caption.Service.Manager` runs `caption_lf_service.py` with the Python interpreter configured in `config/service.json`). Run them from `Binary\` so sibling DLLs and `..\demos\assets` resolve.
