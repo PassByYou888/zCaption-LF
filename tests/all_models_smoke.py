@@ -46,7 +46,7 @@ def _jobs():
     for model in ("blip-base", "blip-large"):
         jobs.append({"model": model, "task": "caption", "image": park, "lang": "en"})
         jobs.append({"model": model, "task": "caption", "image": small, "lang": "en"})
-    for model in ("ofa-cn-base", "ofa-cn-large"):
+    for model in ("ofa-cn-base", "ofa-cn-large", "mplug-cn-base"):
         jobs.append({"model": model, "task": "caption", "image": park, "lang": "zh"})
         jobs.append({"model": model, "task": "caption", "image": small, "lang": "zh"})
     return jobs
@@ -75,7 +75,7 @@ def main(argv=None) -> int:
 
     results = []
     all_ok = bool(info.get("ok"))
-    required_ids = ["florence-2-base", "florence-2-large", "blip-base", "blip-large", "ofa-cn-base", "ofa-cn-large"]
+    required_ids = ["florence-2-base", "florence-2-large", "blip-base", "blip-large", "ofa-cn-base", "ofa-cn-large", "mplug-cn-base"]
     for mid in required_ids:
         if mid not in by_id or not by_id[mid].get("enabled"):
             print("MISSING/disabled model:", mid)
