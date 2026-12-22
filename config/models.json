@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "zCaption-LF model manifest: six runnable image-captioning models - four English models (Florence-2 base/large, BLIP base/large) and two Chinese OFA-CN models (base/large, enabled via the built-in inference-only fairseq compatibility layer). Files are downloaded from the dedicated ModelScope repositories PassByYou888/<repo>; weights are never committed to Git.",
+  "description": "zCaption-LF model manifest: seven runnable image-captioning models - four English models (Florence-2 base/large, BLIP base/large) and three Chinese models (OFA-CN base/large via the built-in inference-only fairseq compatibility layer, plus mPLUG Chinese base via the ModelScope mPLUG implementation). Files are downloaded from the dedicated ModelScope repositories PassByYou888/<repo>; weights are never committed to Git.",
   "default_source": "modelscope",
   "sources": {
     "modelscope": {
@@ -445,6 +445,69 @@
         }
       ],
       "notes": "Chinese image captioning; about 443M params (ResNet152); enabled in 0.2.0; upstream OFA modeling code loaded from repos/OFA via built-in inference-only fairseq compat layer"
+    },
+    {
+      "name": "mplug-cn-base",
+      "title": "mPLUG Chinese image captioning base (Alibaba, PyTorch)",
+      "license": "Apache-2.0",
+      "adapter": "mplug",
+      "enabled": true,
+      "used_by": [
+        "mplug"
+      ],
+      "runtime_required": true,
+      "dest": "models/mplug-image-captioning-coco-base-zh",
+      "upstream": "damo/mplug_image-captioning_coco_base_zh",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/mplug-image-captioning-coco-base-zh",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "tasks": [
+        "caption"
+      ],
+      "primary_weight": "pytorch_model.bin",
+      "files": [
+        {
+          "path": "config.yaml",
+          "size": 766,
+          "sha256": "9be75a01431c3897c1945d373c8f33f434a899d9f15a00676ef748e68247cc1f",
+          "weight": false
+        },
+        {
+          "path": "config_bert.json",
+          "size": 644,
+          "sha256": "134540b3474166ca66438b0785a9bd6dd50c15767c505ec20c20a534a2eb1a8b",
+          "weight": false
+        },
+        {
+          "path": "configuration.json",
+          "size": 1352,
+          "sha256": "3323e0db83fea120cb3f09546355a18a473d675f65b23ac5b02369b88603e976",
+          "weight": false
+        },
+        {
+          "path": "vocab.txt",
+          "size": 109530,
+          "sha256": "27cddfd1db10e70ca98c2b9a346c44d590b144223f13b2c7dcf7ed0e42cbb558",
+          "weight": false
+        },
+        {
+          "path": "LICENSE",
+          "size": 11361,
+          "sha256": "e08cc8299e2bb9cdff763de29d2e4e6bec5f558894acbefdaf7aad4126e47d66",
+          "weight": false
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 1879489988,
+          "sha256": "94d46e549248224d6fc2705f7327242662cc3d2d1ae91163dcc0ba5000e04570",
+          "weight": true
+        }
+      ],
+      "notes": "Pure Chinese image captioning; about 453M params; ModelScope MPlugForAllTasks implementation; non-LLM; Chinese caption output"
     }
   ]
 }

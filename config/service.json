@@ -2,11 +2,11 @@
   "app": "Caption",
   "endpoint": "ipc:caption",
   "log_dir": "logs",
-  "default_model": "florence-2-base",
+  "default_model": "ofa-cn-base",
   "max_image_bytes": 33554432,
   "worker_start_timeout_s": 300,
   "worker_call_timeout_s": 600,
-  "preload": ["florence-2-base"],
+  "preload": ["ofa-cn-base"],
   "models": {
     "florence-2-base": {
       "title": "Florence-2-base-ft (Microsoft, PyTorch)",
@@ -111,6 +111,21 @@
       "tasks": ["caption"],
       "aliases": ["ofa-cn-large-zh"],
       "notes": "Chinese image captioning; ~443M params; upstream OFA modeling code via built-in fairseq compat layer"
+    },
+    "mplug-cn-base": {
+      "title": "mPLUG Chinese image captioning base (Alibaba, PyTorch)",
+      "upstream": "https://www.modelscope.cn/models/damo/mplug_image-captioning_coco_base_zh",
+      "license": "Apache-2.0",
+      "adapter": "mplug",
+      "enabled": true,
+      "python": "${CAPTION_LAB_ROOT}/envs/mplug/Scripts/python.exe",
+      "model_dir": "${CAPTION_LAB_ROOT}/models/mplug-image-captioning-coco-base-zh",
+      "required_files": ["pytorch_model.bin", "config.yaml", "config_bert.json", "configuration.json", "vocab.txt"],
+      "device": "cpu",
+      "languages": ["zh"],
+      "tasks": ["caption"],
+      "aliases": ["mplug", "mplug-cn", "mplug-zh"],
+      "notes": "Pure Chinese image captioning via ModelScope MPlugForAllTasks; ~453M params; non-LLM, CPU a few seconds per image"
     }
   }
 }

@@ -304,7 +304,7 @@ class ModelRegistry:
     # ---------------------------------------------------------------- helpers
     def _resolve_model(self, raw: Any) -> str:
         if raw is None or str(raw).strip() == "" or str(raw).strip().lower() == "auto":
-            name = str(self.cfg.get("default_model") or "florence-2-base")
+            name = str(self.cfg.get("default_model") or "ofa-cn-base")
         else:
             name = self._aliases.get(str(raw).strip().lower(), "")
         if not name or name not in self._workers:

@@ -102,7 +102,7 @@ def load_config(explicit: Optional[str] = None) -> Dict[str, Any]:
     cfg = _expand(cfg, data_root)
     cfg.setdefault("app", SERVICE_APP_NAME)
     cfg.setdefault("endpoint", DEFAULT_ENDPOINT)
-    cfg.setdefault("default_model", "florence-2-base")
+    cfg.setdefault("default_model", "ofa-cn-base")
     cfg.setdefault("worker_start_timeout_s", 300)
     cfg.setdefault("worker_call_timeout_s", 600)
     cfg.setdefault("max_image_bytes", 33554432)
