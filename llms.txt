@@ -3,13 +3,13 @@
 > Local image-to-caption service: photo in, one plain-language sentence out. No OCR, no chat LLM, no cloud call.
 
 - Repository: https://github.com/PassByYou888/zCaption-LF
-- Version: 0.1.0
+- Version: 0.2.0
 - License: Apache-2.0
-- Language: English documentation and demo UI
+- Language: English documentation and demo UI; English and Chinese captions (Florence-2/BLIP English, OFA-CN Chinese)
 
 ## Summary
 
-zCaption-LF wraps small open image-captioning models (Microsoft Florence-2 base/large, Salesforce BLIP base/large, plus two staged Chinese OFA-CN checkpoints) behind a LingoFuse service (`App Caption`, endpoint `ipc:caption`) with a Python 3.11 + PyTorch CPU worker and a six-unit Pascal client. Three real Lazarus/FPC demos ship with screenshots: CLI 1503, Studio 1504, Compare 1505.
+zCaption-LF wraps small open image-captioning models (Microsoft Florence-2 base/large, Salesforce BLIP base/large, Chinese OFA-CN base/large) behind a LingoFuse service (`App Caption`, endpoint `ipc:caption`) with Python 3.11 + PyTorch CPU workers and a six-unit Pascal client. All six models are enabled in 0.2.0: OFA-CN runs upstream OFA modeling code through a built-in inference-only fairseq compatibility layer (`src/captionlf/workers/_ofa_compat.py`). Three real Lazarus/FPC demos ship with English and Chinese screenshots: CLI 1503, Studio 1504, Compare 1505.
 
 ## Quick facts
 
@@ -17,10 +17,10 @@ zCaption-LF wraps small open image-captioning models (Microsoft Florence-2 base/
 - Download: `python download_models.py` then `python scripts/download_models.py --check --hash`.
 - Service: `python caption_lf_service.py --selftest --image demos/assets/park_dog.jpg --model florence-2-base --task caption`.
 - API: `caption.info`, `caption.health`, `caption.list_models`, `caption.caption`, `caption.ping`, `caption.bye`, `caption.shutdown`.
-- Tasks: `caption`, `detailed`, `more_detailed` (Florence-2); `caption` only for BLIP.
-- Verified result on the sample photo: `A woman walking her dogs through the woods.` (Florence-2-base, about 2.7-3.0 s per image on CPU).
+- Tasks: `caption`, `detailed`, `more_detailed` (Florence-2); `caption` only for BLIP and OFA-CN.
+- Verified results on the sample photo: `A woman walking her dogs through the woods.` (Florence-2-base, about 3.3 s on CPU), `a woman walking two dogs in a field` (BLIP-base), and Chinese `带着狗狗去旅行` (OFA-CN-base, about 6.2 s). `tests/all_models_smoke.py` passed 16/16 calls across all six models; evidence in `source-data/demo/all_models_cpu.log` and `.json`.
 - Build demos: `scripts/fetch_runtime.ps1 -Source <LingoFuse binary directory>` then `scripts/build_pascal_demo.ps1`.
-- Not verified: GPU/CUDA, Linux, macOS, Delphi, OFA-CN runtime (disabled in 0.1.0).
+- Not verified: GPU/CUDA, Linux, macOS, Delphi, OFA-CN `detailed`/`more_detailed` and training.
 
 ## Files
 

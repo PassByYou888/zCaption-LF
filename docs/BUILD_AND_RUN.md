@@ -9,7 +9,7 @@ This guide walks a fresh checkout to a verified caption call and to the three Pa
 - A separate Python 3.11 interpreter and virtual environment for model workers.
 - Git, and optionally Lazarus/FPC 3.2.2 (`lazbuild`) plus the Z core library compiler configuration for the Pascal demos.
 - The four LingoFuse native DLLs from a LingoFuse distribution directory.
-- Around 13 GB of free disk space for all six model directories (about 5 GB if you download only the four runnable models).
+- Around 13 GB of free disk space for all six model directories (about 5 GB if you download only the four English models).
 
 ## 2. Set the data root
 
@@ -27,7 +27,7 @@ python download_models.py
 python scripts\download_models.py --check --hash
 ```
 
-Expected summary: 6 complete models, 45 files, 0 missing, 0 bad, 11.8 GB. The four runnable models are `florence-2-base`, `florence-2-large`, `blip-base`, `blip-large`; the two OFA-CN entries are downloaded for staging and disabled at runtime.
+Expected summary: 6 complete models, 45 files, 0 missing, 0 bad, 11.8 GB. All six models are enabled in 0.2.0: `florence-2-base`, `florence-2-large`, `blip-base`, `blip-large` (English) and `ofa-cn-base`, `ofa-cn-large` (Chinese).
 
 ## 4. Create the Python 3.11 worker environment
 
@@ -39,7 +39,23 @@ py -3.11 -m venv "$env:CAPTION_LAB_ROOT\envs\florence"
 & "$env:CAPTION_LAB_ROOT\envs\florence\Scripts\python.exe" -c "import torch, transformers, timm, einops, PIL; print(torch.__version__, transformers.__version__)"
 ```
 
-Then check `config/service.json`: the `models.<id>.python` values must point to your interpreter (default `${CAPTION_LAB_ROOT}/envs/florence/Scripts/python.exe`) and the `model_dir` values to `${CAPTION_LAB_ROOT}/models/<directory>`. Both match the layout produced by `download_models.py`.
+Then check `config/service.json`: the `models.<id>.python` values must point to your interpreter (default `${CAPTION_LAB_ROOT}/envs/florence/Scripts/python.exe` for the four English models) and the `model_dir` values to `${CAPTION_LAB_ROOT}/models/<directory>`. Both match the layout produced by `download_models.py`.
+
+## 4b. Create the Python 3.11 OFA-CN worker environment
+
+The Chinese OFA-CN models need the upstream OFA source tree and a second Python 3.11 environment:
+
+```powershell
+git clone https://github.com/OFA-Sys/OFA "$env:CAPTION_LAB_ROOT\repos\OFA"
+git -C "$env:CAPTION_LAB_ROOT\repos\OFA" checkout a36b91ce86ff105ac8d9e513aa88f42b85e33479
+py -3.11 -m venv "$env:CAPTION_LAB_ROOT\envs\ofa"
+& "$env:CAPTION_LAB_ROOT\envs\ofa\Scripts\python.exe" -m pip install --upgrade pip
+& "$env:CAPTION_LAB_ROOT\envs\ofa\Scripts\python.exe" -m pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+& "$env:CAPTION_LAB_ROOT\envs\ofa\Scripts\python.exe" -m pip install -r requirements\worker-ofa-py311.txt
+& "$env:CAPTION_LAB_ROOT\envs\ofa\Scripts\python.exe" -c "import torch, transformers, timm, einops, PIL; print(torch.__version__, transformers.__version__)"
+```
+
+No real fairseq install is needed: `src/captionlf/workers/_ofa_compat.py` supplies the inference-only compatibility layer that imports the upstream `models/ofa/ofa.py`. The `ofa-cn-base` and `ofa-cn-large` entries in `config/service.json` already point to `${CAPTION_LAB_ROOT}/envs/ofa/Scripts/python.exe` and `${CAPTION_LAB_ROOT}/repos/OFA`.
 
 ## 5. Put the LingoFuse DLLs in place
 
@@ -56,7 +72,13 @@ $env:HF_HUB_OFFLINE = "1"; $env:TRANSFORMERS_OFFLINE = "1"; $env:PYTHONIOENCODIN
 & "$env:CAPTION_LAB_ROOT\envs\florence\Scripts\python.exe" -X utf8 caption_lf_service.py --selftest --image demos\assets\park_dog.jpg --model florence-2-base --task caption
 ```
 
-Expected: `ok: true`, caption `A woman walking her dogs through the woods.`, `device: cpu`.
+Expected: `ok: true`, caption `A woman walking her dogs through the woods.`, `device: cpu`. For a Chinese self-test use the OFA environment and model:
+
+```powershell
+& "$env:CAPTION_LAB_ROOT\envs\ofa\Scripts\python.exe" -X utf8 caption_lf_service.py --selftest --image demos\assets\park_dog.jpg --model ofa-cn-base --task caption
+```
+
+Expected: `ok: true`, Chinese caption such as `带着狗狗去旅行`, `device: cpu`.
 
 ## 7. Start the resident service and smoke-test over LingoFuse
 
@@ -77,6 +99,14 @@ python tests\lf_client_smoke.py ipc:caption demos\assets\park_dog.jpg
 ```
 
 Expected final line: `SMOKE PASS`. The script exercises `caption.info`, `caption.list_models`, Florence-2-base `caption` and `more_detailed`, and BLIP-base `caption`. Add `--shutdown-server` to stop the service after the test. Service logs are appended to `logs\caption_service.log`.
+
+To test all six models including Chinese output against the running service:
+
+```powershell
+python tests\all_models_smoke.py ipc:caption --json-out source-data\demo\all_models_cpu.json
+```
+
+Expected final line: `ALL_MODELS_SMOKE PASS (16/16)` (Florence-2 base/large, BLIP base/large, OFA-CN base/large). The first call to each model includes its cold-load time.
 
 ## 8. Build the Pascal client and demos
 
@@ -101,12 +131,13 @@ cd Binary
 .\_1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
 ```
 
-The CLI attaches to an already running service (or starts one), prints `caption[model / task]: ...`, inference and wall time, and writes `_1503_zCaption_CLI_result.json` and `_1503_zCaption_CLI_run.log` next to the executable. Use `--model blip-base --task detailed` to see the `UNSUPPORTED_TASK` error path.
+The CLI attaches to an already running service (or starts one), prints `caption[model / task]: ...`, inference and wall time, and writes `_1503_zCaption_CLI_result.json` and `_1503_zCaption_CLI_run.log` next to the executable. Use `--model ofa-cn-base --task caption` for a Chinese caption (for example `带着狗狗去旅行`), or `--model blip-base --task detailed` to see the `UNSUPPORTED_TASK` error path.
 
 Window demos support manual use and `--auto` mode:
 
 ```powershell
 .\_1504_zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --shot=studio.png --json=studio.json --log=studio.log
+.\_1504_zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --model=ofa-cn-base --shot=studio_zh.png --json=studio_zh.json --log=studio_zh.log
 .\_1505_zCaption_Compare.exe --auto --image=..\demos\assets\park_dog.jpg --shot=compare.png --json=compare.json --log=compare.log
 ```
 
@@ -119,6 +150,7 @@ Both also auto-start the service if it is not running (`Caption.Service.Manager`
 - **`IMAGE_NOT_FOUND`**: relative paths are resolved by the service process working directory, not the client's; pass an absolute path or run from the repository root.
 - **Service appears dead after a demo exits**: older clients sent `caption.shutdown` on exit; this release keeps the service running and only detaches. The manager probes for 4,000 ms before deciding to start a new process.
 - **Florence-2 worker exits at import**: confirm Python 3.11, Transformers 4.46.3, `timm` and `einops`; check `logs\caption_service.log` for the worker trace.
+- **OFA-CN worker reports `python_missing` / `MODEL_LOAD_FAILED`**: confirm `${CAPTION_LAB_ROOT}/envs/ofa/Scripts/python.exe` exists with `requirements/worker-ofa-py311.txt` installed, and that upstream OFA source is present at `${CAPTION_LAB_ROOT}/repos/OFA/models/ofa/ofa.py`. Check `logs\worker_ofa-cn-base.log` / `worker_ofa-cn-large.log`.
 - **No screenshot in `--auto` mode**: the window must be shown once; the demo captures itself after all rows finish, then saves the JSON and exits.
 
 ## 11. Clean up temporary files

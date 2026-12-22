@@ -1,6 +1,6 @@
 # zCaption-LF Pascal Demos
 
-Three Lazarus/FPC demos live here. They call the Python service through LingoFuse (`ipc:caption`) using the client units copied into `common/` and the LingoFuse bindings in `common/`.
+Three Lazarus/FPC demos live here. They call the Python service through LingoFuse (`ipc:caption`) using the client units copied into `common/` and the LingoFuse bindings in `common/`. The CLI and Studio demos can select `ofa-cn-base` to get Chinese captions (for example `带着狗狗去旅行`).
 
 - `_1503_zCaption_CLI/` — console demo (project `zCaption_CLI.lpi`, output `Binary/_1503_zCaption_CLI.exe`).
 - `_1504_zCaption_Studio/` — one-click LCL Studio window (project `zCaption_Studio.lpi`, output `Binary/_1504_zCaption_Studio.exe`).
@@ -16,7 +16,9 @@ Quick build and run (from the repository root):
 .\scripts\build_pascal_demo.ps1
 cd Binary
 .\_1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
+.\_1503_zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=ofa-cn-base --task=caption
 .\_1504_zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --shot=studio.png --json=studio.json
+.\_1504_zCaption_Studio.exe --auto --image=..\demos\assets\park_dog.jpg --model=ofa-cn-base --shot=studio_zh.png --json=studio_zh.json
 .\_1505_zCaption_Compare.exe --auto --image=..\demos\assets\park_dog.jpg --shot=compare.png --json=compare.json
 ```
 

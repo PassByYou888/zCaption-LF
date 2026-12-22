@@ -32,13 +32,13 @@ All model weights live outside the Git repository and are downloaded from six pu
 
 - `PassByYou888/ofa-cn-caption-base` → local directory `models/ofa-cn-caption-base`
   - Upstream: GitHub `OFA-Sys/OFA`, commit `a36b91ce86ff105ac8d9e513aa88f42b85e33479`, Apache-2.0; weights are the MUGE Caption Stage 1 fine-tuned `caption_cn_base.pt` from `https://ofa-beijing.oss-cn-beijing.aliyuncs.com/checkpoints/caption_cn_base.pt`.
-  - Role: Chinese image captioning base, about 160M parameters (ResNet101), Chinese single-sentence output. **Disabled in 0.1.0** because the upstream OFA runtime (fairseq/timm/opencv) is not installed or verified; the entry exists so the weights can be staged and the API returns the explicit `MODEL_DISABLED` error.
+  - Role: Chinese image captioning base, about 160M parameters (ResNet101), Chinese single-sentence output. **Enabled in 0.2.0**: the worker loads the upstream OFA modeling code from `repos/OFA` through the built-in inference-only fairseq compatibility layer (`src/captionlf/workers/_ofa_compat.py`) in the `envs/ofa` Python 3.11 environment. Defaults in `config/service.json`: `max_new_tokens` 40, `num_beams` 8, `no_repeat_ngram_size` 3, `device` cpu.
   - Files: 4 files, 2,172,316,291 bytes (2,071.7 MiB): `caption_cn_base.pt`, `BERT_CN_dict/dict.txt`, `BERT_CN_dict/vocab.txt`, `LICENSE`.
   - Main weight: `caption_cn_base.pt`, 2,172,043,600 bytes, SHA-256 `af58c5d0214314ece9db1ec64d1d5832a1b05f25ccaefb2a5eba0f71a1f73494`.
 
 - `PassByYou888/ofa-cn-caption-large` → local directory `models/ofa-cn-caption-large`
   - Upstream: same OFA commit, Apache-2.0; weights `caption_cn_large.pt`.
-  - Role: Chinese image captioning large, about 443M parameters (ResNet152). **Disabled in 0.1.0** for the same runtime reason as the base entry.
+  - Role: Chinese image captioning large, about 443M parameters (ResNet152). **Enabled in 0.2.0** with the same runtime and decoding defaults as the base entry (`max_new_tokens` 40, `num_beams` 8, `no_repeat_ngram_size` 3, `device` cpu).
   - Files: 4 files, 5,634,232,559 bytes (5,373.2 MiB).
   - Main weight: `caption_cn_large.pt`, 5,633,959,868 bytes, SHA-256 `36d5709bfb264e037d0fa8c6e3019ad78fe1b284140a548c84bfb7c26518cdab`.
 
@@ -50,8 +50,8 @@ Total: 6 repositories, 45 model files, 12,686,784,304 bytes (11.82 GiB). Every f
 - `florence-2-large` → `PassByYou888/Florence-2-large-ft` (enabled, loaded on demand)
 - `blip-base` → `PassByYou888/blip-image-captioning-base` (enabled, loaded on demand)
 - `blip-large` → `PassByYou888/blip-image-captioning-large` (enabled, loaded on demand)
-- `ofa-cn-base` → `PassByYou888/ofa-cn-caption-base` (disabled in 0.1.0)
-- `ofa-cn-large` → `PassByYou888/ofa-cn-caption-large` (disabled in 0.1.0)
+- `ofa-cn-base` → `PassByYou888/ofa-cn-caption-base` (enabled in 0.2.0, Chinese, loaded on demand)
+- `ofa-cn-large` → `PassByYou888/ofa-cn-caption-large` (enabled in 0.2.0, Chinese, loaded on demand)
 
 ## Download and verify
 
@@ -71,11 +71,13 @@ python scripts\download_models.py --check --hash
 
 On the verification machine the full `--check --hash` run reported 6/6 complete models, 45 files, 0 missing files, 0 bad files, 12,686,784,304 bytes in total. The captured log is stored at `source-data/models/models_check.log`.
 
+In 0.2.0 all six models were exercised on real photos through the running service by `tests/all_models_smoke.py`: 16/16 calls passed. The two OFA-CN models returned Chinese sentences (`带着狗狗去旅行`, `可爱的狗狗，让你爱不释手` for base; `美丽的女人和她的狗`, `可爱狗狗项链，让你的爱` for large on the two demo photos). Evidence: `source-data/demo/all_models_cpu.log` and `all_models_cpu.json`.
+
 ## Not included in this release
 
 - `microsoft/git-base` and `microsoft/git-large-coco` (GIT) were evaluated as alternates; only upstream source was inspected, no checkpoint was mirrored.
 - English OFA checkpoints (`OFA-Sys/ofa-base`, `OFA-Sys/ofa-large`) were not downloaded.
-- Non-fine-tuned `microsoft/Florence-2-base` / `Florence-2-large`, OCR fine-tunes and duplicate weight formats (`pytorch_model.bin` where safetensors exists, `tf_model.h5`) are intentionally out of scope for 0.1.0.
+- Non-fine-tuned `microsoft/Florence-2-base` / `Florence-2-large`, OCR fine-tunes and duplicate weight formats (`pytorch_model.bin` where safetensors exists, `tf_model.h5`) are intentionally out of scope for this release.
 
 ## Licenses
 
