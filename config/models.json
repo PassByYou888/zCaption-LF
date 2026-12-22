@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "description": "zCaption-LF model manifest: four runnable english image-captioning models (Florence-2 base/large, BLIP base/large) and two staged chinese OFA-CN models. Files are downloaded from the dedicated ModelScope repositories PassByYou888/<repo>; weights are never committed to Git.",
+  "default_source": "modelscope",
+  "sources": {
+    "modelscope": {
+      "label": "Dedicated ModelScope repository (default)",
+      "url": "https://www.modelscope.cn/models/{repo}/resolve/{revision}/{path}"
+    }
+  },
+  "models_root": "models",
+  "models": [
+    {
+      "name": "florence-2-base",
+      "title": "Florence-2-base-ft (Microsoft, PyTorch)",
+      "license": "MIT",
+      "adapter": "florence2",
+      "enabled": true,
+      "used_by": [
+        "florence2"
+      ],
+      "runtime_required": true,
+      "dest": "models/Florence-2-base-ft",
+      "upstream": "microsoft/Florence-2-base-ft",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/Florence-2-base-ft",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "tasks": [
+        "caption",
+        "detailed",
+        "more_detailed"
+      ],
+      "primary_weight": "model.safetensors",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 2430,
+          "sha256": "c666d0fe0172d46e115e8fba6cd93cd83714575b33a73005cab8d24ce2a3aa8f",
+          "weight": false
+        },
+        {
+          "path": "configuration_florence2.py",
+          "size": 15125,
+          "sha256": "653bafddc9651eaff1583a16db4a2bb27d33ec7d541dfab7201aaa4ecaa1cfbf",
+          "weight": false
+        },
+        {
+          "path": "modeling_florence2.py",
+          "size": 127415,
+          "sha256": "5bb7aa72c6ba62e96e1bbae6bc1aaf7b4e8e28cdfc62e670de3d5b67eeab1fdf",
+          "weight": false
+        },
+        {
+          "path": "processing_florence2.py",
+          "size": 46372,
+          "sha256": "4bd7158536cbf1c7891fc8efd94437d79fd09f07f539c7398fab8a885d7d8bca",
+          "weight": false
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 806,
+          "sha256": "2f5921bbc53c7cc04251e1027b45b1cec726276be6db23d1bb40641bfbe2cf29",
+          "weight": false
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 1355863,
+          "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "weight": false
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 34,
+          "sha256": "79ffcf43af8ebda99d165f61d243180da2e2639952e41e71e11611c18770489c",
+          "weight": false
+        },
+        {
+          "path": "vocab.json",
+          "size": 1099884,
+          "sha256": "394fdc63c71aabe0a9b97117f5d62fb5fcc4d59b2b3ea929a3929e6a53217b3c",
+          "weight": false
+        },
+        {
+          "path": "LICENSE",
+          "size": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "weight": false
+        },
+        {
+          "path": "model.safetensors",
+          "size": 463221266,
+          "sha256": "58757d657ff44051314c8030b68e04cb1bb618ca9a4885418f111f6fb708185a",
+          "weight": true
+        }
+      ],
+      "notes": "English captions at three granularities; 0.23B params; CPU a few seconds per image"
+    },
+    {
+      "name": "florence-2-large",
+      "title": "Florence-2-large-ft (Microsoft, PyTorch)",
+      "license": "MIT",
+      "adapter": "florence2",
+      "enabled": true,
+      "used_by": [
+        "florence2"
+      ],
+      "runtime_required": true,
+      "dest": "models/Florence-2-large-ft",
+      "upstream": "microsoft/Florence-2-large-ft",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/Florence-2-large-ft",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "tasks": [
+        "caption",
+        "detailed",
+        "more_detailed"
+      ],
+      "primary_weight": "model.safetensors",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 2445,
+          "sha256": "fa081841369aa9c6e42faf5c52368d673b561e2c5f8fa03d1256e7408cb4130e",
+          "weight": false
+        },
+        {
+          "path": "configuration_florence2.py",
+          "size": 15125,
+          "sha256": "653bafddc9651eaff1583a16db4a2bb27d33ec7d541dfab7201aaa4ecaa1cfbf",
+          "weight": false
+        },
+        {
+          "path": "generation_config.json",
+          "size": 51,
+          "sha256": "30e9865458ecc8ee931eeeb43f44f1d169c5ab95be39e0072142a7a6b8f31990",
+          "weight": false
+        },
+        {
+          "path": "modeling_florence2.py",
+          "size": 127415,
+          "sha256": "5bb7aa72c6ba62e96e1bbae6bc1aaf7b4e8e28cdfc62e670de3d5b67eeab1fdf",
+          "weight": false
+        },
+        {
+          "path": "processing_florence2.py",
+          "size": 46372,
+          "sha256": "4bd7158536cbf1c7891fc8efd94437d79fd09f07f539c7398fab8a885d7d8bca",
+          "weight": false
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 806,
+          "sha256": "2f5921bbc53c7cc04251e1027b45b1cec726276be6db23d1bb40641bfbe2cf29",
+          "weight": false
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 1355863,
+          "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "weight": false
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 34,
+          "sha256": "79ffcf43af8ebda99d165f61d243180da2e2639952e41e71e11611c18770489c",
+          "weight": false
+        },
+        {
+          "path": "vocab.json",
+          "size": 1099884,
+          "sha256": "394fdc63c71aabe0a9b97117f5d62fb5fcc4d59b2b3ea929a3929e6a53217b3c",
+          "weight": false
+        },
+        {
+          "path": "LICENSE",
+          "size": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "weight": false
+        },
+        {
+          "path": "model.safetensors",
+          "size": 1540980506,
+          "sha256": "8b4e610c952eef90a836c56cda0f398a672a3a6ca7b4d96b0e09a86dee42e2c3",
+          "weight": true
+        }
+      ],
+      "notes": "English captions at three granularities; 0.77B params; slower on CPU"
+    },
+    {
+      "name": "blip-base",
+      "title": "BLIP image captioning base (Salesforce, PyTorch)",
+      "license": "BSD-3-Clause",
+      "adapter": "blip",
+      "enabled": true,
+      "used_by": [
+        "blip"
+      ],
+      "runtime_required": true,
+      "dest": "models/blip-image-captioning-base",
+      "upstream": "Salesforce/blip-image-captioning-base",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/blip-image-captioning-base",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "tasks": [
+        "caption"
+      ],
+      "primary_weight": "pytorch_model.bin",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 4563,
+          "sha256": "f7846f82f4e2c4a2ccbab9ae8b0e44873540a271a76a1288effd078180c13a82",
+          "weight": false
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 287,
+          "sha256": "065c10ec97edc5081fbd9655b3d9d25e2647ea6d5dab873325e88eed12d80a7d",
+          "weight": false
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "weight": false
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "weight": false
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 506,
+          "sha256": "5c7f96096284c55e539eff95f4451c19efc34258ddb975a4400d052b77301e5e",
+          "weight": false
+        },
+        {
+          "path": "vocab.txt",
+          "size": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "weight": false
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 989820849,
+          "sha256": "d6638651a5526cc2ede56f2b5104d6851b0755816d220e5e046870430180c767",
+          "weight": true
+        },
+        {
+          "path": "LICENSE.txt",
+          "size": 1482,
+          "sha256": "7d5df2d28b2bf297ecec0b51eb23f6d8d0c39338dae8d92f6d61d9441f77b856",
+          "weight": false
+        }
+      ],
+      "notes": "Classic English one-sentence captioner; 0.22B params; fastest on CPU"
+    },
+    {
+      "name": "blip-large",
+      "title": "BLIP image captioning large (Salesforce, PyTorch)",
+      "license": "BSD-3-Clause",
+      "adapter": "blip",
+      "enabled": true,
+      "used_by": [
+        "blip"
+      ],
+      "runtime_required": true,
+      "dest": "models/blip-image-captioning-large",
+      "upstream": "Salesforce/blip-image-captioning-large",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/blip-image-captioning-large",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "tasks": [
+        "caption"
+      ],
+      "primary_weight": "model.safetensors",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 4597,
+          "sha256": "cc1da94d8a57fe398a9fcb4abbf794237c168ee58d2015a106754fab9b008b17",
+          "weight": false
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 445,
+          "sha256": "0aa66e2e9ac3ea3b5cd4388c35072e22db4e1cc1f96c7872bed07749c712ade1",
+          "weight": false
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "weight": false
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "weight": false
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 527,
+          "sha256": "3169065562f0c7f9d8d046e797d1bf786f267defa3a52ad60faf2631d23a1937",
+          "weight": false
+        },
+        {
+          "path": "vocab.txt",
+          "size": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "weight": false
+        },
+        {
+          "path": "model.safetensors",
+          "size": 1879014680,
+          "sha256": "ebc867586b8318647dd7b75ef8e52f93f89b98ac7dcbd04d10219d33b9a68c6f",
+          "weight": true
+        },
+        {
+          "path": "LICENSE.txt",
+          "size": 1482,
+          "sha256": "7d5df2d28b2bf297ecec0b51eb23f6d8d0c39338dae8d92f6d61d9441f77b856",
+          "weight": false
+        }
+      ],
+      "notes": "Larger BLIP captioner; 0.47B params"
+    },
+    {
+      "name": "ofa-cn-base",
+      "title": "OFA-CN caption base (Chinese, PyTorch)",
+      "license": "Apache-2.0",
+      "adapter": "ofa",
+      "enabled": false,
+      "used_by": [
+        "ofa"
+      ],
+      "runtime_required": false,
+      "dest": "models/ofa-cn-caption-base",
+      "upstream": "https://github.com/OFA-Sys/OFA",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/ofa-cn-caption-base",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "tasks": [
+        "caption"
+      ],
+      "primary_weight": "caption_cn_base.pt",
+      "files": [
+        {
+          "path": "caption_cn_base.pt",
+          "size": 2172043600,
+          "sha256": "af58c5d0214314ece9db1ec64d1d5832a1b05f25ccaefb2a5eba0f71a1f73494",
+          "weight": true
+        },
+        {
+          "path": "BERT_CN_dict/dict.txt",
+          "size": 151790,
+          "sha256": "77254f85a4aac36919b2ebbaa27a4305ef4dd2a25bf1c428b595dea05e73df25",
+          "weight": false
+        },
+        {
+          "path": "BERT_CN_dict/vocab.txt",
+          "size": 109540,
+          "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "weight": false
+        },
+        {
+          "path": "LICENSE",
+          "size": 11361,
+          "sha256": "e08cc8299e2bb9cdff763de29d2e4e6bec5f558894acbefdaf7aad4126e47d66",
+          "weight": false
+        }
+      ],
+      "notes": "Weights staged; upstream OFA runtime (fairseq/timm/opencv) not part of release 0.1.0"
+    },
+    {
+      "name": "ofa-cn-large",
+      "title": "OFA-CN caption large (Chinese, PyTorch)",
+      "license": "Apache-2.0",
+      "adapter": "ofa",
+      "enabled": false,
+      "used_by": [
+        "ofa"
+      ],
+      "runtime_required": false,
+      "dest": "models/ofa-cn-caption-large",
+      "upstream": "https://github.com/OFA-Sys/OFA",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/ofa-cn-caption-large",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "tasks": [
+        "caption"
+      ],
+      "primary_weight": "caption_cn_large.pt",
+      "files": [
+        {
+          "path": "caption_cn_large.pt",
+          "size": 5633959868,
+          "sha256": "36d5709bfb264e037d0fa8c6e3019ad78fe1b284140a548c84bfb7c26518cdab",
+          "weight": true
+        },
+        {
+          "path": "BERT_CN_dict/dict.txt",
+          "size": 151790,
+          "sha256": "77254f85a4aac36919b2ebbaa27a4305ef4dd2a25bf1c428b595dea05e73df25",
+          "weight": false
+        },
+        {
+          "path": "BERT_CN_dict/vocab.txt",
+          "size": 109540,
+          "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "weight": false
+        },
+        {
+          "path": "LICENSE",
+          "size": 11361,
+          "sha256": "e08cc8299e2bb9cdff763de29d2e4e6bec5f558894acbefdaf7aad4126e47d66",
+          "weight": false
+        }
+      ],
+      "notes": "Weights staged; upstream OFA runtime (fairseq/timm/opencv) not part of release 0.1.0"
+    }
+  ]
+}
