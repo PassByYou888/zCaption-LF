@@ -21,7 +21,7 @@ const
   CAPTION_DEFAULT_ENDPOINT = 'ipc:caption';
   CAPTION_SERVICE_APP_NAME = 'Caption';
   CAPTION_PROTOCOL_VERSION = 1;
-  CAPTION_SERVICE_VERSION  = '0.1.0';
+  CAPTION_SERVICE_VERSION  = '0.2.0';
 
   { API names (the App "Caption" registers exactly these). }
   CAPTION_API_INFO         = 'caption.info';

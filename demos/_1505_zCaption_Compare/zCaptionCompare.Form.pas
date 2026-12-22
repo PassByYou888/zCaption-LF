@@ -890,7 +890,7 @@ begin
   DrawPhotoPanel;
   DrawRows;
   y := ClientHeight - 26;
-  DrawTextAt(Canvas, 36, y, 'zCaption-LF 0.1.0 · Pascal LCL Demo 1505 · service Python 3.11 + PyTorch (CPU)', 10, C32(84, 106, 138));
+  DrawTextAt(Canvas, 36, y, 'zCaption-LF 0.2.0 · Pascal LCL Demo 1505 · service Python 3.11 + PyTorch (CPU)', 10, C32(84, 106, 138));
 end;
 
 end.

@@ -3,7 +3,7 @@ unit zCaptionStudio.Form;
 { zCaption Studio - single-window LCL showcase for the zCaption-LF service.
 
   Left: the photo being described (real JPEG decoded by LCL TBitmap).
-  Right: model / granularity chips, a big "Describe" button, the caption
+  Right: model chips (Florence-2-base / BLIP-base / OFA-CN-base Chinese) and granularity chips, a big "Describe" button, the caption
   sentence, timing stats and a JSON export button.
   Everything is custom painted (dark card UI) so PrintWindow captures the
   whole window identically to what the user sees.
@@ -64,7 +64,7 @@ type
     FShotDetail: string;
     // hit rectangles
     RCloseBtn, RMinBtn, ROpenBtn, RSample0, RSample1: TRect;
-    RModelChip: array[0..1] of TRect;
+    RModelChip: array[0..2] of TRect;
     RTaskChip: array[0..2] of TRect;
     RRunBtn, RSaveBtn, RImgBox, RResultBox: TRect;
     // ui state for click feedback
@@ -283,6 +283,9 @@ begin
     begin
       if SameText(CmdValue('model', ''), 'blip-base') or SameText(CmdValue('model', ''), 'blip') then
         FModelIdx := 1
+      else if SameText(CmdValue('model', ''), 'ofa-cn-base') or SameText(CmdValue('model', ''), 'ofa-cn') or
+              SameText(CmdValue('model', ''), 'ofa') then
+        FModelIdx := 2
       else
         FModelIdx := 0;
     end;
@@ -292,7 +295,7 @@ begin
       else if SameText(CmdValue('task', ''), 'more_detailed') then FTaskIdx := 2
       else FTaskIdx := 0;
     end;
-  if (FModelIdx = 1) and (FTaskIdx > 0) then
+  if (FModelIdx > 0) and (FTaskIdx > 0) then
     FTaskIdx := 0;
   AppendLogLine(FLog, 'constructor begin');
   BuildLayout;
@@ -316,8 +319,9 @@ begin
   ROpenBtn := MakeRect(56, 686, 236, 740);
   RSample0 := MakeRect(252, 686, 468, 740);
   RSample1 := MakeRect(480, 686, 680, 740);
-  RModelChip[0] := MakeRect(748, 172, 984, 222);
-  RModelChip[1] := MakeRect(996, 172, 1168, 222);
+  RModelChip[0] := MakeRect(748, 172, 902, 222);
+  RModelChip[1] := MakeRect(912, 172, 1046, 222);
+  RModelChip[2] := MakeRect(1056, 172, 1220, 222);
   for i := 0 to 2 do
     RTaskChip[i] := MakeRect(748 + i * 162, 272, 748 + i * 162 + 148, 322);
   RRunBtn := MakeRect(748, 352, 1220, 414);
@@ -342,7 +346,12 @@ end;
 
 function TzCaptionStudioForm.ModelId: string;
 begin
-  if FModelIdx = 1 then Result := 'blip-base' else Result := 'florence-2-base';
+  case FModelIdx of
+    1: Result := 'blip-base';
+    2: Result := 'ofa-cn-base';
+  else
+    Result := 'florence-2-base';
+  end;
 end;
 
 function TzCaptionStudioForm.TaskId: string;
@@ -357,7 +366,7 @@ end;
 
 function TzCaptionStudioForm.TaskAllowed(Idx: Integer): Boolean;
 begin
-  if FModelIdx = 1 then
+  if FModelIdx > 0 then
     Result := Idx = 0
   else
     Result := Idx in [0..2];
@@ -720,7 +729,7 @@ begin
     end;
   if RectHas(RSample0, X, Y) then begin PickSample(0); Exit; end;
   if RectHas(RSample1, X, Y) then begin PickSample(1); Exit; end;
-  for i := 0 to 1 do
+  for i := 0 to 2 do
     if RectHas(RModelChip[i], X, Y) then
       begin
         if FModelIdx <> i then
@@ -835,7 +844,7 @@ begin
   DrawButton(ROpenBtn, 'Open image...', not FBusy, False);
   DrawChip(RSample0, 'Sample: park dogs', (FImagePath <> '') and (Pos('park_dog', FImagePath) > 0), True);
   DrawChip(RSample1, 'Sample: small dog', (FImagePath <> '') and (Pos('small_dog', FImagePath) > 0), True);
-  DrawTextAt(Canvas, 56, 766, 'Use: pick a local photo; the vision model writes one English caption (no OCR).', 12, C32(122, 148, 182));
+  DrawTextAt(Canvas, 56, 766, 'Use: pick a local photo; the vision model writes one English or Chinese caption (no OCR).', 12, C32(122, 148, 182));
   DrawTextAt(Canvas, 56, 790, 'Sample photos: Pexels License (Blue Bird / Anastasiya Badun).', 12, C32(104, 126, 160));
 end;
 
@@ -928,6 +937,7 @@ begin
   DrawTextAt(Canvas, 748, 132, 'Caption settings', 15, C32(236, 244, 255), True);
   DrawChip(RModelChip[0], 'Florence-2-base', FModelIdx = 0, True);
   DrawChip(RModelChip[1], 'BLIP-base', FModelIdx = 1, True);
+  DrawChip(RModelChip[2], 'OFA-CN-base', FModelIdx = 2, True);
   DrawTextAt(Canvas, 748, 252, 'GRANULARITY · TASK', 10, C32(110, 150, 186));
 
   labels[0] := 'caption';
@@ -1006,7 +1016,7 @@ begin
   DrawImagePanel;
   DrawControlPanel;
   y := ClientHeight - 26;
-  DrawTextAt(Canvas, 36, y, 'zCaption-LF 0.1.0 · Pascal LCL Demo 1504 · service Python 3.11 + PyTorch (CPU)', 10, C32(84, 106, 138));
+  DrawTextAt(Canvas, 36, y, 'zCaption-LF 0.2.0 · Pascal LCL Demo 1504 · service Python 3.11 + PyTorch (CPU)', 10, C32(84, 106, 138));
 end;
 
 end.

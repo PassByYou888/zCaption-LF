@@ -181,7 +181,7 @@ begin
               ImagePath := ExeDir + 'park_dog.jpg'
             else
               begin
-                Say('usage: zCaption_CLI.exe --image=<photo.jpg> [--model=florence-2-base] [--task=caption]');
+                Say('usage: zCaption_CLI.exe --image=<photo.jpg> [--model=florence-2-base|blip-base|ofa-cn-base] [--task=caption]');
                 ExitCode := 2;
                 Exit;
               end;
