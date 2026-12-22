@@ -1,0 +1,15 @@
+zCaption-LF CLI demo, endpoint=ipc:caption
+image: <data-root>\assets\park_dog.jpg (240858 bytes)
+requested: model=ofa-cn-base task=caption
+service ready in 2140 ms: zCaption-LF service already running at ipc:caption
+info: zCaption-LF 0.2.0  app=Caption  default=florence-2-base  models=6  ready=6  captions=18  fail=0  [florence-2-base:ready, florence-2-large:ready, blip-base:ready, blip-large:ready, ofa-cn-base:ready, ofa-cn-large:ready]
+  model: blip-base  [ready]  BLIP image captioning base (Salesforce, PyTorch)  device=cpu
+  model: blip-large  [ready]  BLIP image captioning large (Salesforce, PyTorch)  device=cpu
+  model: florence-2-base  [ready]  Florence-2-base-ft (Microsoft, PyTorch)  device=cpu
+  model: florence-2-large  [ready]  Florence-2-large-ft (Microsoft, PyTorch)  device=cpu
+  model: ofa-cn-base  [ready]  OFA-CN caption base (Chinese, PyTorch)  device=cpu
+  model: ofa-cn-large  [ready]  OFA-CN caption large (Chinese, PyTorch)  device=cpu
+caption[ofa-cn-base / caption]: 带着狗狗去旅行
+inference 5.90 s, wall 5.94 s, image 1280x853, device cpu
+result json: source-data\demo\1503_zCaption_CLI_zh_result.json
+run log: source-data\demo\1503_zCaption_CLI_zh_run.log  (True)

@@ -1,0 +1,11 @@
+23:38:09  constructor begin
+23:38:09  image loaded: <data-root>\assets\park_dog.jpg (1280x853)
+23:38:09  constructor done; image=<data-root>\assets\park_dog.jpg bmp=true
+23:38:09  zCaption Studio shown; auto=true
+23:38:09  request: model=ofa-cn-base task=caption image=<data-root>\assets\park_dog.jpg
+23:38:17  service: zCaption-LF service already running at ipc:caption
+23:38:17  info: zCaption-LF 0.2.0  app=Caption  default=florence-2-base  models=6  ready=6  captions=19  fail=0  [florence-2-base:ready, florence-2-large:ready, blip-base:ready, blip-large:ready, ofa-cn-base:ready, ofa-cn-large:ready]
+23:38:17  caption[ofa-cn-base / caption]: 带着狗狗去旅行
+23:38:17  timing: infer=6.07 s wall=6.10 s
+23:38:18  screen captured: <repo>/Binary\_1504_zCaption_Studio_zh_screen.png [True 1280x860]
+23:38:18  result json: source-data\demo\1504_zCaption_Studio_zh_result.json ok=true

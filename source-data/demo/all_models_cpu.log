@@ -1,0 +1,33 @@
+[INFO] Successfully loaded from application directory: <repo>\Binary\LingoFuse64.dll
+LF_PrepareClient: KeepAlive("ipc:caption",0,"LingoFuse@Tag=1")
+Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+Connection ipc:caption:0 Succeeded
+ipc:caption:0 Disconnected
+Connection ipc:caption:0 Succeeded
+Ready Network: "ipc:caption"
+service info: ok=True default=florence-2-base ready=['florence-2-base']
+models: blip-base=stopped, blip-large=stopped, florence-2-base=ready, florence-2-large=stopped, ofa-cn-base=stopped, ofa-cn-large=stopped
+[PASS] florence-2-base task=caption image=park_dog.jpg (3.3s): A woman walking her dogs through the woods.
+[PASS] florence-2-base task=detailed image=park_dog.jpg (4.0s): In this image we can see a woman standing on the ground and holding the belts of the dogs. We can also see some grass, a group of trees and the sky which looks cloudy.
+[PASS] florence-2-base task=more_detailed image=park_dog.jpg (5.4s): A woman in a black shirt and white pants is walking her dogs. There are four dogs in front of her. The dogs are black, white and brown. The woman is holding a leash that is attached to the dogs. The ground under the woman is covered in dry grass. There is a lot of trees behind the woman.
+[PASS] florence-2-base task=caption image=small_dog.jpg (3.2s): A brown dog on a leash being walked by a person.
+[PASS] florence-2-large task=caption image=park_dog.jpg (21.6s): A woman walking three dogs on leashes through the woods.
+[PASS] florence-2-large task=detailed image=park_dog.jpg (11.8s): In this image I can see a woman wearing black t shirt and white pant is standing on the ground and holding the belts of four dogs which are black, white and brown in color. In the background there are few trees and the sky.
+[PASS] florence-2-large task=more_detailed image=park_dog.jpg (12.9s): A woman is walking her dogs in the woods. She is wearing a black shirt and white pants. The dogs are all on leashes. One of the dogs is black and white. The trees behind the woman are tall and green.
+[PASS] florence-2-large task=caption image=small_dog.jpg (9.6s): A small brown dog on a leash being walked by a person.
+[PASS] blip-base task=caption image=park_dog.jpg (13.5s): a woman walking two dogs in a field
+[PASS] blip-base task=caption image=small_dog.jpg (3.4s): a person walking a small dog on a leash
+[PASS] blip-large task=caption image=park_dog.jpg (17.5s): there is a woman walking two dogs on a leash in the woods
+[PASS] blip-large task=caption image=small_dog.jpg (7.9s): there is a small brown dog standing on a leash next to a person
+[PASS] ofa-cn-base task=caption image=park_dog.jpg (21.8s): 带着狗狗去旅行
+[PASS] ofa-cn-base task=caption image=small_dog.jpg (7.4s): 可爱的狗狗，让你爱不释手
+[PASS] ofa-cn-large task=caption image=park_dog.jpg (41.8s): 美丽的女人和她的狗
+[PASS] ofa-cn-large task=caption image=small_dog.jpg (20.0s): 可爱狗狗项链，让你的爱
+ALL_MODELS_SMOKE PASS (16/16)
+[C4] Performing full cleanup: stopping loop and shutting down library
+ipc:caption:0 Disconnected
+hint: Data handle pool "4" handles automatically freed.
+hint: automatically free handles api "caption.bye" parameter.
+hint: automatically free handles result for app:Caption api:caption.bye
+LingoFuse Main Thread Exit
+[C4] Full cleanup complete

@@ -11,14 +11,34 @@
       "source_log": "source-data/demo/1503_zCaption_CLI_run.log"
     },
     {
+      "file": "demos/screenshots/1503_pascal_cli_zh.jpg",
+      "bytes": 189058,
+      "sha256": "62c59deffd91f5555effd3f3db486a7773aa7d1cf5afc6c0bb690bcc06ae68a6",
+      "width": 1280,
+      "height": 640,
+      "demo": "1503_zCaption_CLI",
+      "title": "Pascal CLI demo 1503 Chinese caption via OFA-CN-base (terminal rendering of the real run log)",
+      "source_log": "source-data/demo/1503_zCaption_CLI_zh_run.log"
+    },
+    {
       "file": "demos/screenshots/1504_pascal_studio.jpg",
       "bytes": 104162,
       "sha256": "b76bc5b7ab4d158d30c155216392bc43f2c002dd147f008f4be31677809d031f",
       "width": 1280,
       "height": 860,
       "demo": "1504_zCaption_Studio",
-      "title": "zCaption Studio one-click LCL window",
+      "title": "zCaption Studio one-click LCL window (English, Florence-2-base)",
       "source_log": "source-data/demo/1504_zCaption_Studio_run.log"
+    },
+    {
+      "file": "demos/screenshots/1504_pascal_studio_zh.jpg",
+      "bytes": 231473,
+      "sha256": "a263ee7f77152dbf93ec21890c210411c04ea4942076ef367dc4ab5f67e0fad6",
+      "width": 1280,
+      "height": 860,
+      "demo": "1504_zCaption_Studio",
+      "title": "zCaption Studio one-click LCL window (Chinese, OFA-CN-base)",
+      "source_log": "source-data/demo/1504_zCaption_Studio_zh_run.log"
     },
     {
       "file": "demos/screenshots/1505_pascal_compare.jpg",

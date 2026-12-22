@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-12-22 23:36:41",
+  "endpoint": "ipc:caption",
+  "models": [
+    {
+      "id": "blip-base",
+      "status": "stopped",
+      "languages": [
+        "en"
+      ],
+      "tasks": [
+        "caption"
+      ]
+    },
+    {
+      "id": "blip-large",
+      "status": "stopped",
+      "languages": [
+        "en"
+      ],
+      "tasks": [
+        "caption"
+      ]
+    },
+    {
+      "id": "florence-2-base",
+      "status": "ready",
+      "languages": [
+        "en"
+      ],
+      "tasks": [
+        "caption",
+        "detailed",
+        "more_detailed"
+      ]
+    },
+    {
+      "id": "florence-2-large",
+      "status": "stopped",
+      "languages": [
+        "en"
+      ],
+      "tasks": [
+        "caption",
+        "detailed",
+        "more_detailed"
+      ]
+    },
+    {
+      "id": "ofa-cn-base",
+      "status": "stopped",
+      "languages": [
+        "zh"
+      ],
+      "tasks": [
+        "caption"
+      ]
+    },
+    {
+      "id": "ofa-cn-large",
+      "status": "stopped",
+      "languages": [
+        "zh"
+      ],
+      "tasks": [
+        "caption"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "model": "florence-2-base",
+      "task": "caption",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 3321.0,
+      "caption": "A woman walking her dogs through the woods.",
+      "elapsed_ms": 3129.0,
+      "error": null
+    },
+    {
+      "model": "florence-2-base",
+      "task": "detailed",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 4022.8,
+      "caption": "In this image we can see a woman standing on the ground and holding the belts of the dogs. We can also see some grass, a group of trees and the sky which looks cloudy.",
+      "elapsed_ms": 3827.4,
+      "error": null
+    },
+    {
+      "model": "florence-2-base",
+      "task": "more_detailed",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 5432.0,
+      "caption": "A woman in a black shirt and white pants is walking her dogs. There are four dogs in front of her. The dogs are black, white and brown. The woman is holding a leash that is attached to the dogs. The ground under the woman is covered in dry grass. There is a lot of trees behind the woman.",
+      "elapsed_ms": 5215.9,
+      "error": null
+    },
+    {
+      "model": "florence-2-base",
+      "task": "caption",
+      "image": "demos/assets/small_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 3220.4,
+      "caption": "A brown dog on a leash being walked by a person.",
+      "elapsed_ms": 3036.3,
+      "error": null
+    },
+    {
+      "model": "florence-2-large",
+      "task": "caption",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 21629.9,
+      "caption": "A woman walking three dogs on leashes through the woods.",
+      "elapsed_ms": 9152.5,
+      "error": null
+    },
+    {
+      "model": "florence-2-large",
+      "task": "detailed",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 11772.3,
+      "caption": "In this image I can see a woman wearing black t shirt and white pant is standing on the ground and holding the belts of four dogs which are black, white and brown in color. In the background there are few trees and the sky.",
+      "elapsed_ms": 11648.5,
+      "error": null
+    },
+    {
+      "model": "florence-2-large",
+      "task": "more_detailed",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 12872.0,
+      "caption": "A woman is walking her dogs in the woods. She is wearing a black shirt and white pants. The dogs are all on leashes. One of the dogs is black and white. The trees behind the woman are tall and green.",
+      "elapsed_ms": 12671.4,
+      "error": null
+    },
+    {
+      "model": "florence-2-large",
+      "task": "caption",
+      "image": "demos/assets/small_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 9557.8,
+      "caption": "A small brown dog on a leash being walked by a person.",
+      "elapsed_ms": 9318.2,
+      "error": null
+    },
+    {
+      "model": "blip-base",
+      "task": "caption",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 13500.4,
+      "caption": "a woman walking two dogs in a field",
+      "elapsed_ms": 3413.5,
+      "error": null
+    },
+    {
+      "model": "blip-base",
+      "task": "caption",
+      "image": "demos/assets/small_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 3423.6,
+      "caption": "a person walking a small dog on a leash",
+      "elapsed_ms": 3146.7,
+      "error": null
+    },
+    {
+      "model": "blip-large",
+      "task": "caption",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 17505.1,
+      "caption": "there is a woman walking two dogs on a leash in the woods",
+      "elapsed_ms": 7078.9,
+      "error": null
+    },
+    {
+      "model": "blip-large",
+      "task": "caption",
+      "image": "demos/assets/small_dog.jpg",
+      "expected_language": "en",
+      "ok": true,
+      "wall_ms": 7947.8,
+      "caption": "there is a small brown dog standing on a leash next to a person",
+      "elapsed_ms": 7661.4,
+      "error": null
+    },
+    {
+      "model": "ofa-cn-base",
+      "task": "caption",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "zh",
+      "ok": true,
+      "wall_ms": 21833.0,
+      "caption": "带着狗狗去旅行",
+      "elapsed_ms": 6700.8,
+      "error": null
+    },
+    {
+      "model": "ofa-cn-base",
+      "task": "caption",
+      "image": "demos/assets/small_dog.jpg",
+      "expected_language": "zh",
+      "ok": true,
+      "wall_ms": 7442.5,
+      "caption": "可爱的狗狗，让你爱不释手",
+      "elapsed_ms": 7165.0,
+      "error": null
+    },
+    {
+      "model": "ofa-cn-large",
+      "task": "caption",
+      "image": "demos/assets/park_dog.jpg",
+      "expected_language": "zh",
+      "ok": true,
+      "wall_ms": 41757.1,
+      "caption": "美丽的女人和她的狗",
+      "elapsed_ms": 18800.8,
+      "error": null
+    },
+    {
+      "model": "ofa-cn-large",
+      "task": "caption",
+      "image": "demos/assets/small_dog.jpg",
+      "expected_language": "zh",
+      "ok": true,
+      "wall_ms": 20020.4,
+      "caption": "可爱狗狗项链，让你的爱",
+      "elapsed_ms": 19783.3,
+      "error": null
+    }
+  ],
+  "all_ok": true
+}

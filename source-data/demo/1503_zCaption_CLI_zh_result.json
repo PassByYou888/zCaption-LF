@@ -1,0 +1,26 @@
+{
+  "ok" : true,
+  "image" : "<data-root>/assets/park_dog.jpg",
+  "model" : "ofa-cn-base",
+  "task" : "caption",
+  "error_code" : "",
+  "caption" : "带着狗狗去旅行",
+  "data" : {
+    "model" : "ofa-cn-base",
+    "task" : "caption",
+    "device" : "cpu",
+    "elapsed_ms" : 5.8998999999999996E+003,
+    "wall_ms" : 5.9390000000000000E+003,
+    "image_width" : 1280,
+    "image_height" : 853,
+    "max_new_tokens" : 40
+  },
+  "service" : {
+    "ok" : true,
+    "version" : "0.2.0",
+    "endpoint" : "ipc:caption",
+    "default_model" : "florence-2-base",
+    "summary" : "zCaption-LF 0.2.0  app=Caption  default=florence-2-base  models=6  ready=6  captions=18  fail=0  [florence-2-base:ready, florence-2-large:ready, blip-base:ready, blip-large:ready, ofa-cn-base:ready, ofa-cn-large:ready]"
+  },
+  "total_ms" : 1.0140000000000000E+004
+}
