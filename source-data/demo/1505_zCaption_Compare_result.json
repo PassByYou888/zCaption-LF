@@ -1,0 +1,52 @@
+{
+  "ok" : true,
+  "image" : "<data-root>/assets/park_dog.jpg",
+  "status" : "All 3 rows done - compare below",
+  "service" : "zCaption-LF service already running at ipc:caption",
+  "row1_data" : {
+    "ok" : true,
+    "title" : "Florence-2-base · caption",
+    "model" : "florence-2-base",
+    "task" : "caption",
+    "device" : "cpu",
+    "caption" : "A woman walking her dogs through the woods.",
+    "elapsed_ms" : 2.8924000000000001E+003,
+    "wall_ms" : 2.9089000000000001E+003,
+    "image_width" : 1280,
+    "image_height" : 853,
+    "error_code" : "",
+    "error_message" : ""
+  },
+  "row2_data" : {
+    "ok" : true,
+    "title" : "Florence-2-base · detailed",
+    "model" : "florence-2-base",
+    "task" : "detailed",
+    "device" : "cpu",
+    "caption" : "In this image we can see a woman standing on the ground and holding the belts of the dogs. We can also see some grass, a group of trees and the sky which looks cloudy.",
+    "elapsed_ms" : 3.7229000000000001E+003,
+    "wall_ms" : 3.7373000000000002E+003,
+    "image_width" : 1280,
+    "image_height" : 853,
+    "error_code" : "",
+    "error_message" : ""
+  },
+  "row3_data" : {
+    "ok" : true,
+    "title" : "BLIP-base · caption",
+    "model" : "blip-base",
+    "task" : "caption",
+    "device" : "cpu",
+    "caption" : "a woman walking two dogs in a field",
+    "elapsed_ms" : 2.7324000000000001E+003,
+    "wall_ms" : 2.7878000000000002E+003,
+    "image_width" : 1280,
+    "image_height" : 853,
+    "error_code" : "",
+    "error_message" : ""
+  },
+  "evidence" : {
+    "screenshot" : "<repo>/Binary/_1505_zCaption_Compare_screen.png",
+    "screenshot_detail" : "True 1280x860"
+  }
+}

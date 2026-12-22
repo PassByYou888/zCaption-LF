@@ -1,0 +1,34 @@
+{
+  "screenshots": [
+    {
+      "file": "demos/screenshots/1503_pascal_cli.jpg",
+      "bytes": 81928,
+      "sha256": "8190dbb1e13a95506f17c013d16bee49227ecf90f97a83767df53ca3392277bd",
+      "width": 1280,
+      "height": 640,
+      "demo": "1503_zCaption_CLI",
+      "title": "Pascal CLI demo 1503 (terminal rendering of the real run log)",
+      "source_log": "source-data/demo/1503_zCaption_CLI_run.log"
+    },
+    {
+      "file": "demos/screenshots/1504_pascal_studio.jpg",
+      "bytes": 104162,
+      "sha256": "b76bc5b7ab4d158d30c155216392bc43f2c002dd147f008f4be31677809d031f",
+      "width": 1280,
+      "height": 860,
+      "demo": "1504_zCaption_Studio",
+      "title": "zCaption Studio one-click LCL window",
+      "source_log": "source-data/demo/1504_zCaption_Studio_run.log"
+    },
+    {
+      "file": "demos/screenshots/1505_pascal_compare.jpg",
+      "bytes": 88224,
+      "sha256": "262b6d5d9b62decc3b495d38265176def8482ffb6acf00764222c1a336419f59",
+      "width": 1280,
+      "height": 860,
+      "demo": "1505_zCaption_Compare",
+      "title": "zCaption Compare three-row LCL window",
+      "source_log": "source-data/demo/1505_zCaption_Compare_run.log"
+    }
+  ]
+}

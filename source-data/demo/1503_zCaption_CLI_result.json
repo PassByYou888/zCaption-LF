@@ -1,0 +1,26 @@
+{
+  "ok" : true,
+  "image" : "demos/assets/park_dog.jpg",
+  "model" : "florence-2-base",
+  "task" : "caption",
+  "error_code" : "",
+  "caption" : "A woman walking her dogs through the woods.",
+  "data" : {
+    "model" : "florence-2-base",
+    "task" : "caption",
+    "device" : "cpu",
+    "elapsed_ms" : 2.9579000000000001E+003,
+    "wall_ms" : 2.9811999999999998E+003,
+    "image_width" : 1280,
+    "image_height" : 853,
+    "max_new_tokens" : 96
+  },
+  "service" : {
+    "ok" : true,
+    "version" : "0.1.0",
+    "endpoint" : "ipc:caption",
+    "default_model" : "florence-2-base",
+    "summary" : "zCaption-LF 0.1.0  app=Caption  default=florence-2-base  models=6  ready=2  captions=4  fail=0  [florence-2-base:ready, blip-base:ready]"
+  },
+  "total_ms" : 7.1870000000000000E+003
+}

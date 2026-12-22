@@ -1,0 +1,60 @@
+{
+  "description": "Byte sizes and SHA-256 of archived verification evidence for zCaption-LF 0.1.0",
+  "files": [
+    {
+      "file": "source-data/README.md",
+      "bytes": 3124,
+      "sha256": "4088f7c520d385fa79994fc9fa6eb4825883cbff8756fcad57b9ac448e834d96"
+    },
+    {
+      "file": "source-data/screenshots_manifest.json",
+      "bytes": 1187,
+      "sha256": "fadb7d7fc104332c7500f65b2e946a940e4c6df132ac654f3e78c1885408211f"
+    },
+    {
+      "file": "source-data/demo/1503_zCaption_CLI_result.json",
+      "bytes": 809,
+      "sha256": "e6e738e19cfb3275ac65ac9675d05eb1ff163952b3f04d982db64f2c09f6a11c"
+    },
+    {
+      "file": "source-data/demo/1503_zCaption_CLI_run.log",
+      "bytes": 1146,
+      "sha256": "78e9684e253b15033c0d75638a2da8c21bfc624765ccef9f96bb017d18b73d95"
+    },
+    {
+      "file": "source-data/demo/1504_zCaption_Studio_result.json",
+      "bytes": 673,
+      "sha256": "79c06206b72b9cef3f06dc00ad67f7107bc93704bcfaf99c37c4eaaff402e94c"
+    },
+    {
+      "file": "source-data/demo/1504_zCaption_Studio_run.log",
+      "bytes": 842,
+      "sha256": "94a8909c95cf64f0e926d639d95356b5a2a60ee241fb7584bea859f699e38880"
+    },
+    {
+      "file": "source-data/demo/1505_zCaption_Compare_result.json",
+      "bytes": 1704,
+      "sha256": "d5e24ff750ff65dc1ea873a111da629be54b3b74f09cde91f0f54788a4e3c8bb"
+    },
+    {
+      "file": "source-data/demo/1505_zCaption_Compare_run.log",
+      "bytes": 1109,
+      "sha256": "9e71794aee4379ca5fcde91a9456e0303d46e760168c09aa4b031cef4150e53d"
+    },
+    {
+      "file": "source-data/demo/lf_smoke_cpu.log",
+      "bytes": 2523,
+      "sha256": "46801b13db73de2d29044b6b7cab54179c0ed3561d3c117ebe633f81e7a457b2"
+    },
+    {
+      "file": "source-data/demo/selftest_florence2_base_cpu.log",
+      "bytes": 311,
+      "sha256": "823cdf069a87962f9625bc22fcfcd66553f2a4f61e243a004c100dabfa0e40b0"
+    },
+    {
+      "file": "source-data/models/models_check.log",
+      "bytes": 406,
+      "sha256": "1dd9c82da74757b5d65a8b1119db4a7a5fdc64f7c218a722198a7d7ed54be214"
+    }
+  ]
+}

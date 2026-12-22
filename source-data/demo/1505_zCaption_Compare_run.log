@@ -1,0 +1,11 @@
+22:22:26  image loaded: <data-root>\assets\park_dog.jpg (1280x853)
+22:22:26  zCaption Compare ready; image=<data-root>\assets\park_dog.jpg loaded=true
+22:22:26  shown; auto=true
+22:22:26  compare start: image=<data-root>\assets\park_dog.jpg
+22:22:38  service: zCaption-LF service already running at ipc:caption
+22:22:38  info: zCaption-LF 0.1.0  app=Caption  default=florence-2-base  models=6  ready=2  captions=21  fail=0  [florence-2-base:ready, blip-base:ready]
+22:22:38  row1 [Florence-2-base · caption]: A woman walking her dogs through the woods.  (infer=2.89 s wall=2.91 s)
+22:22:38  row2 [Florence-2-base · detailed]: In this image we can see a woman standing on the ground and holding the belts of the dogs. We can also see some grass, a group of trees and the sky which looks cloudy.  (infer=3.72 s wall=3.74 s)
+22:22:38  row3 [BLIP-base · caption]: a woman walking two dogs in a field  (infer=2.73 s wall=2.79 s)
+22:22:39  screen captured: <repo>/Binary\_1505_zCaption_Compare_screen.png [True 1280x860]
+22:22:39  result json: <repo>/Binary\_1505_zCaption_Compare_result.json ok=true

@@ -1,0 +1,23 @@
+{
+  "ok" : true,
+  "image" : "<data-root>/assets/park_dog.jpg",
+  "caption" : "A woman walking her dogs through the woods.",
+  "status" : "Done: florence-2-base in 2.73 s",
+  "data" : {
+    "model" : "florence-2-base",
+    "task" : "caption",
+    "device" : "cpu",
+    "elapsed_ms" : 2.7335000000000000E+003,
+    "wall_ms" : 2.7624000000000001E+003,
+    "image_width" : 1280,
+    "image_height" : 853,
+    "max_new_tokens" : 96,
+    "error_code" : "",
+    "error_message" : ""
+  },
+  "evidence" : {
+    "screenshot" : "<repo>/Binary/_1504_zCaption_Studio_screen.png",
+    "screenshot_detail" : "True 1280x860",
+    "service" : "v0.1.0 connected"
+  }
+}

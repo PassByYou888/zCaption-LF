@@ -1,0 +1,20 @@
+[INFO] Successfully loaded from application directory: <repo>\Binary\LingoFuse64.dll
+LF_PrepareClient: KeepAlive("ipc:caption",0,"LingoFuse@Tag=1")
+Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+Connection ipc:caption:0 Succeeded
+ipc:caption:0 Disconnected
+Connection ipc:caption:0 Succeeded
+Ready Network: "ipc:caption"
+info ok=True default=florence-2-base ready=['florence-2-base'] 0.00s
+models: [('blip-base', 'stopped'), ('blip-large', 'stopped'), ('florence-2-base', 'ready'), ('florence-2-large', 'stopped'), ('ofa-cn-base', 'disabled'), ('ofa-cn-large', 'disabled')]
+florence-2-base caption: {"ok": true, "v": 1, "api": "caption.caption", "data": {"caption": "A woman walking her dogs through the woods.", "elapsed_ms": 3017.3, "image_width": 1280, "image_height": 853, "max_new_tokens": 96, "device": "cpu", "model": "florence-2-base", "task": "caption", "wall_ms": 3048.9}, "meta": {"elapsed_ms": 3053.847, "uid": "50ac61d5b54a67f646b274f44ce91ec1a9aec6711db830704d3acbf361f6f109", "ts": 1797949941, "api": "caption.caption"}}
+florence-2-base more_detailed: {"ok": true, "v": 1, "api": "caption.caption", "data": {"caption": "A woman in a black shirt and white pants is walking her dogs. There are four dogs in front of her. The dogs are black, white and brown. The woman is holding a leash that is attached to the dogs. The ground under the woman is covered in dry grass. There is a lot of trees behind the woman.", "elapsed_ms": 5121.9, "image_width": 1280, "image_height": 853, "max_new_tokens": 96, "device": "cpu", "model": "florence-2-base", "task": "more_detailed", "wall_ms": 5140.3}, "meta": {"elapsed_ms": 5148.641, "uid": "50ac61d5b54a67f646b274f4
+blip-base caption: {"ok": true, "v": 1, "api": "caption.caption", "data": {"caption": "a woman walking two dogs in a field", "elapsed_ms": 3234.5, "image_width": 1280, "image_height": 853, "max_new_tokens": 40, "device": "cpu", "model": "blip-base", "task": "caption", "wall_ms": 12492.5}, "meta": {"elapsed_ms": 12497.383, "uid": "50ac61d5b54a67f646b274f44ce91ec1a9aec6711db830704d3acbf361f6f109", "ts": 1797949959, "api": "caption.caption"}}
+SMOKE PASS
+[C4] Performing full cleanup: stopping loop and shutting down library
+ipc:caption:0 Disconnected
+hint: Data handle pool "4" handles automatically freed.
+hint: automatically free handles api "caption.bye" parameter.
+hint: automatically free handles result for app:Caption api:caption.bye
+LingoFuse Main Thread Exit
+[C4] Full cleanup complete

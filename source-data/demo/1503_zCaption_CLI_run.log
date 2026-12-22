@@ -1,0 +1,15 @@
+zCaption-LF CLI demo, endpoint=ipc:caption
+image: demos\assets\park_dog.jpg (240858 bytes)
+requested: model=florence-2-base task=caption
+service ready in 2140 ms: zCaption-LF service already running at ipc:caption
+info: zCaption-LF 0.1.0  app=Caption  default=florence-2-base  models=6  ready=2  captions=4  fail=0  [florence-2-base:ready, blip-base:ready]
+  model: blip-base  [ready]  BLIP image captioning base (Salesforce, PyTorch)  device=cpu
+  model: blip-large  [stopped]  BLIP image captioning large (Salesforce, PyTorch)  device=cpu
+  model: florence-2-base  [ready]  Florence-2-base-ft (Microsoft, PyTorch)  device=cpu
+  model: florence-2-large  [stopped]  Florence-2-large-ft (Microsoft, PyTorch)  device=cpu
+  model: ofa-cn-base  [disabled]  OFA-CN caption base (Chinese, PyTorch)  device=cpu
+  model: ofa-cn-large  [disabled]  OFA-CN caption large (Chinese, PyTorch)  device=cpu
+caption[florence-2-base / caption]: A woman walking her dogs through the woods.
+inference 2.96 s, wall 2.98 s, image 1280x853, device cpu
+result json: Binary\_1503_zCaption_CLI_result.json
+run log: Binary\_1503_zCaption_CLI_run.log  (True)
