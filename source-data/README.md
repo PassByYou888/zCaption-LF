@@ -1,6 +1,6 @@
 # source-data — Verification Evidence
 
-This folder archives sanitized evidence from the real runs used to verify zCaption-LF 0.2.0 on a single Windows x64 CPU machine. It includes the 0.1.0 baseline evidence (English demos) and the 0.2.0 additions (all-six-model smoke test and Chinese CLI/Studio runs). No binary weights, executables or DLLs are stored here.
+This folder archives sanitized evidence from the real runs used to verify zCaption-LF 0.2.0 on a single Windows x64 CPU machine. It includes the 0.1.0 baseline evidence (English demos), the 0.2.0 additions (six-model smoke test and Chinese CLI/Studio runs), and the later seven-model Chinese smoke run with mPLUG. No binary weights, executables or DLLs are stored here.
 
 ## demo/
 
@@ -14,6 +14,7 @@ This folder archives sanitized evidence from the real runs used to verify zCapti
   - OFA-CN-base (Chinese): `带着狗狗去旅行` (6.5 s on park dogs) and `可爱的狗狗，让你爱不释手` (7.4 s on small dog).
   - OFA-CN-large (Chinese): `美丽的女人和她的狗` (18.9 s) and `可爱狗狗项链，让你的爱` (20.0 s).
   - Final line `ALL_MODELS_SMOKE PASS (16/16)`. The structured JSON also records `generated_at`, endpoint, model list and per-result `ok` flags, timings and captions.
+- `all_models_7_cpu.log` and `all_models_7_cpu.json` — seven-model Chinese update: real output of `python tests/all_models_smoke.py ipc:caption --json-out source-data/demo/all_models_7_cpu.json` against the running service with default `ofa-cn-base`; 7 models, 18/18 calls passed, 0 failures. Adds mPLUG Chinese captions `一个穿着黑色衬衫和牛仔裤的女人带着两只狗在树林里散步` and `一只棕色的狗站在人行道上。`. Final line `ALL_MODELS_SMOKE PASS (18/18)`.
 - `1503_zCaption_CLI_result.json` and `1503_zCaption_CLI_run.log` — 0.1.0 baseline: real Pascal CLI demo run (Florence-2-base / caption, 2.96 s inference, wall 2.98 s, 1280x853). The terminal screenshot `demos/screenshots/1503_pascal_cli.jpg` is rendered directly from this log.
 - `1503_zCaption_CLI_zh_result.json` and `1503_zCaption_CLI_zh_run.log` — 0.2.0 Chinese run: `--model=ofa-cn-base --task=caption`, service v0.2.0, caption `带着狗狗去旅行`, inference 5.90 s, wall 5.94 s, 1280x853. The terminal screenshot `demos/screenshots/1503_pascal_cli_zh.jpg` is rendered from this log.
 - `1504_zCaption_Studio_result.json` and `1504_zCaption_Studio_run.log` — 0.1.0 baseline: real Studio auto run: caption `A woman walking her dogs through the woods.`, inference 2.73 s, screenshot captured 1280x860 (the PNG was archived only transiently; the committed JPG is in `demos/screenshots/`).
@@ -25,7 +26,8 @@ This folder archives sanitized evidence from the real runs used to verify zCapti
 
 ## models/
 
-- `models_check.log` — output of `python scripts/download_models.py --check --hash` after downloading all six ModelScope model directories: 6/6 complete, 45 files, 0 missing, 0 bad, 11.8 GB total. `config/models.json` contains the per-file SHA-256 values that were checked.
+- `models_check.log` — output of `python scripts/download_models.py --check --hash` after downloading all six 0.2.0 ModelScope model directories: 6/6 complete, 45 files, 0 missing, 0 bad, 11.8 GB total.
+- `models_check_7.log` — seven-model update: 7/7 complete, 51 files, 0 missing, 0 bad, 13.6 GB total, including mPLUG base. `config/models.json` contains the per-file SHA-256 values that were checked.
 
 ## manifests
 
@@ -40,4 +42,4 @@ This folder archives sanitized evidence from the real runs used to verify zCapti
 
 ## Reproduce
 
-See `docs/BUILD_AND_RUN.md`. In short: set `CAPTION_LAB_ROOT`, download and verify models, create the Python 3.11 `envs/florence` and `envs/ofa` worker environments and clone upstream OFA into `repos/OFA`, run the selftest, start the service, run `tests/lf_client_smoke.py` and `tests/all_models_smoke.py`, build the demos with `scripts/build_pascal_demo.ps1`, then run each demo with the commands in `docs/DEMOS.md` (including `--model=ofa-cn-base` for Chinese output).
+See `docs/BUILD_AND_RUN.md`. In short: set `CAPTION_LAB_ROOT`, download and verify models, create the Python 3.11 `envs/florence`, `envs/ofa` and `envs/mplug` worker environments and clone upstream OFA into `repos/OFA`, run the selftest, start the service, run `tests/lf_client_smoke.py` and `tests/all_models_smoke.py`, build the demos with `scripts/build_pascal_demo.ps1`, then run each demo with the commands in `docs/DEMOS.md` (including `--model=ofa-cn-base` for Chinese output).

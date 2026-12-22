@@ -1,0 +1,10 @@
+Checking root: <CAPTION_LAB_ROOT>  (with SHA256)
+  [ OK ] florence-2-base    10 files  444.3 MB
+  [ OK ] florence-2-large   11 files  1.4 GB
+  [ OK ] blip-base          8 files  944.9 MB
+  [ OK ] blip-large         8 files  1.8 GB
+  [ OK ] ofa-cn-base        4 files  2.0 GB
+  [ OK ] ofa-cn-large       4 files  5.2 GB
+  [ OK ] mplug-cn-base      6 files  1.8 GB
+Summary: complete models 7 / 7, files 51, missing files 0, bad files 0, total 13.6 GB
+

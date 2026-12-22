@@ -1,16 +1,6 @@
 {
-  "description": "Byte sizes and SHA-256 of archived verification evidence for zCaption-LF 0.2.0",
+  "description": "Byte sizes and SHA-256 of archived verification evidence for zCaption-LF 0.2.0 and the seven-model Chinese update",
   "files": [
-    {
-      "file": "source-data/README.md",
-      "bytes": 5700,
-      "sha256": "e54b3e0f4f0f4c1ac9373488b7d8693ecf9d6fb51ca0bfff8e040668712fbff9"
-    },
-    {
-      "file": "source-data/screenshots_manifest.json",
-      "bytes": 2113,
-      "sha256": "e1bb061e5dd6026749cf1409a447b9798e7fe538493cb3c18ca8a4a350e90e59"
-    },
     {
       "file": "source-data/demo/1503_zCaption_CLI_result.json",
       "bytes": 809,
@@ -62,6 +52,16 @@
       "sha256": "9e71794aee4379ca5fcde91a9456e0303d46e760168c09aa4b031cef4150e53d"
     },
     {
+      "file": "source-data/demo/all_models_7_cpu.json",
+      "bytes": 7503,
+      "sha256": "550817e89d6ee31643771929e11584b7b93a0fc2ef249dbbc24e8059ba9667e4"
+    },
+    {
+      "file": "source-data/demo/all_models_7_cpu.log",
+      "bytes": 3614,
+      "sha256": "34c023d0521deb6de9dfa9a0c6d979a175e90025d568f9a320f2bf8bf9615ea3"
+    },
+    {
       "file": "source-data/demo/all_models_cpu.json",
       "bytes": 6955,
       "sha256": "109ba6042b93c365d5223ffaa142c9909b5e4c24f01a900048ee810d3a6127de"
@@ -85,6 +85,21 @@
       "file": "source-data/models/models_check.log",
       "bytes": 406,
       "sha256": "1dd9c82da74757b5d65a8b1119db4a7a5fdc64f7c218a722198a7d7ed54be214"
+    },
+    {
+      "file": "source-data/models/models_check_7.log",
+      "bytes": 460,
+      "sha256": "bbd702d23130f8efaf4aea81186b85df1bd67834b0d227657ef15c51ec2f9557"
+    },
+    {
+      "file": "source-data/README.md",
+      "bytes": 6348,
+      "sha256": "196b8f246cd912f472a1d8e778b68da2c69b1b502314ee1ab1f7dce0bb29ed2a"
+    },
+    {
+      "file": "source-data/screenshots_manifest.json",
+      "bytes": 2113,
+      "sha256": "e1bb061e5dd6026749cf1409a447b9798e7fe538493cb3c18ca8a4a350e90e59"
     }
   ]
 }
