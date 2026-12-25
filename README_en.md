@@ -1,5 +1,9 @@
 # zCaption-LF
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net](https://zpascal.net/) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/zCaption-LF/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 **Local image-to-caption service for Pascal: one photo in, one plain-language sentence out — no OCR, no chat LLM, no cloud call. Supports English and Chinese captions.**
 
 zCaption-LF turns an ordinary photograph into a short, natural-language description of what is happening in it. Give it a picture of a person walking a dog in a park and it answers with a sentence such as `A woman walking her dogs through the woods.` or the Chinese `带着狗狗去旅行` — the kind of semantic output you would write in a photo album, not a list of recognized characters (OCR) and not an open-ended chatbot reply.
