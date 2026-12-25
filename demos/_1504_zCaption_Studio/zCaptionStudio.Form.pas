@@ -18,7 +18,7 @@ unit zCaptionStudio.Form;
 interface
 
 uses
-  SysUtils, Classes, Types, Math, Controls, Forms, Graphics, Dialogs, ExtCtrls,
+  SysUtils, Classes, Types, Math, Controls, Forms, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons,
   Windows, FPImage, FPReadJPEG, FPReadPNG, FPReadBMP,
   Z.Core, Z.PascalStrings, Z.UPascalStrings, Z.Json, Z.UnicodeMixedLib,
   Caption.Types, Caption.Json, Caption.Client, Caption.Service.Manager, Caption.Facade,
@@ -39,6 +39,36 @@ type
   end;
 
   TzCaptionStudioForm = class(TForm)
+  published
+    PanelHeader: TPanel;
+    LblTitle: TLabel;
+    LblService: TLabel;
+    PanelLeft: TPanel;
+    ImgPreview: TImage;
+    LblImage: TLabel;
+    BtnOpen: TButton;
+    BtnSample0: TButton;
+    BtnSample1: TButton;
+    PanelRight: TPanel;
+    LblModel: TLabel;
+    LblTask: TLabel;
+    LblStatus: TLabel;
+    BtnModel0: TSpeedButton;
+    BtnModel1: TSpeedButton;
+    BtnModel2: TSpeedButton;
+    BtnTask0: TSpeedButton;
+    BtnTask1: TSpeedButton;
+    BtnTask2: TSpeedButton;
+    BtnRun: TButton;
+    MemoResult: TMemo;
+    BtnSave: TButton;
+    TimerAuto: TTimer;
+    procedure BtnOpenClick(Sender: TObject);
+    procedure SampleClick(Sender: TObject);
+    procedure ModelChipClick(Sender: TObject);
+    procedure TaskChipClick(Sender: TObject);
+    procedure BtnRunClick(Sender: TObject);
+    procedure BtnSaveClick(Sender: TObject);
   private
     FAuto: Boolean;
     FShotPath, FJsonPath, FLogPath: string;
@@ -70,6 +100,7 @@ type
     // ui state for click feedback
     FHoverRun: Boolean;
     procedure BuildLayout;
+    procedure UpdateUI;
     procedure BindEvents;
     procedure LoadImageFile(const APath: string; out Err: string);
     procedure PickSample(Idx: Integer);
@@ -247,12 +278,6 @@ var
   base: string;
 begin
   inherited Create(AOwner);
-  BorderStyle := bsNone;
-  Position := poScreenCenter;
-  ClientWidth := 1280;
-  ClientHeight := 860;
-  DoubleBuffered := True;
-  Caption := 'zCaption Studio';
   FAuto := HasCmd('auto');
   FShotPath := CmdValue('shot', CapSideFile('screen.png'));
   FJsonPath := CmdValue('json', CapSideFile('result.json'));
@@ -300,8 +325,7 @@ begin
   if (FModelIdx > 0) and (FTaskIdx > 0) then
     FTaskIdx := 0;
   AppendLogLine(FLog, 'constructor begin');
-  BuildLayout;
-  BindEvents;
+  FTimer := TimerAuto;
   if FImagePath <> '' then
     begin
       base := '';
@@ -338,12 +362,119 @@ end;
 
 procedure TzCaptionStudioForm.BindEvents;
 begin
-  OnPaint := @DoPaint;
-  OnShow := @DoShow;
-  OnClose := @DoClose;
-  OnDestroy := @DoDestroy;
-  OnMouseDown := @DoMouseDown;
-  OnMouseMove := @DoMouseMove;
+  { Events are bound in the .lfm design file; nothing is installed at run time. }
+end;
+
+procedure TzCaptionStudioForm.UpdateUI;
+begin
+  if BtnModel0 = nil then Exit;
+  BtnModel0.Down := FModelIdx = 0;
+  BtnModel1.Down := FModelIdx = 1;
+  BtnModel2.Down := FModelIdx = 2;
+  BtnTask0.Down := FTaskIdx = 0;
+  BtnTask1.Down := FTaskIdx = 1;
+  BtnTask2.Down := FTaskIdx = 2;
+  BtnTask1.Enabled := TaskAllowed(1);
+  BtnTask2.Enabled := TaskAllowed(2);
+  BtnRun.Enabled := not FBusy;
+  BtnOpen.Enabled := not FBusy;
+  BtnSample0.Enabled := not FBusy;
+  BtnSample1.Enabled := not FBusy;
+  BtnSave.Enabled := FHasResult;
+  LblService.Caption := FServiceTitle;
+  LblStatus.Caption := FStatus;
+  if FStatusErr then
+    LblStatus.Font.Color := clRed
+  else
+    LblStatus.Font.Color := clWhite;
+  if FBmpLoaded and (ImgPreview <> nil) then
+    ImgPreview.Picture.Assign(FBmp);
+  if FImagePath <> '' then
+    LblImage.Caption := ExtractFileName(FImagePath)
+  else
+    LblImage.Caption := 'No image loaded';
+  if FBusy then
+    MemoResult.Text := 'Running ' + ModelId + ' / ' + TaskId + ' ...'
+  else if FHasResult and FResultOk then
+    MemoResult.Text := FResult.Caption.Text
+  else
+    MemoResult.Text := '';
+end;
+
+procedure TzCaptionStudioForm.BtnOpenClick(Sender: TObject);
+var
+  dlg: TOpenDialog;
+  err: string;
+begin
+  if FBusy then Exit;
+  dlg := TOpenDialog.Create(Self);
+  try
+    dlg.Filter := 'Images (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp|All files (*.*)|*.*';
+    dlg.Options := [ofFileMustExist];
+    if (FImagePath <> '') and (ExtractFileDir(FImagePath) <> '') then
+      dlg.InitialDir := ExtractFileDir(FImagePath);
+    if dlg.Execute then
+      begin
+        LoadImageFile(dlg.FileName, err);
+        if err <> '' then
+          begin
+            FStatus := err;
+            FStatusErr := True;
+            UpdateUI;
+          end;
+      end;
+  finally
+    dlg.Free;
+  end;
+end;
+
+procedure TzCaptionStudioForm.SampleClick(Sender: TObject);
+begin
+  if FBusy then Exit;
+  PickSample((Sender as TComponent).Tag);
+end;
+
+procedure TzCaptionStudioForm.ModelChipClick(Sender: TObject);
+var
+  idx: Integer;
+begin
+  if FBusy then Exit;
+  idx := (Sender as TComponent).Tag;
+  if FModelIdx <> idx then
+    begin
+      FModelIdx := idx;
+      if not TaskAllowed(FTaskIdx) then FTaskIdx := 0;
+      UpdateUI;
+    end;
+end;
+
+procedure TzCaptionStudioForm.TaskChipClick(Sender: TObject);
+var
+  idx: Integer;
+begin
+  if FBusy then Exit;
+  idx := (Sender as TComponent).Tag;
+  if TaskAllowed(idx) then
+    begin
+      FTaskIdx := idx;
+      UpdateUI;
+    end;
+end;
+
+procedure TzCaptionStudioForm.BtnRunClick(Sender: TObject);
+begin
+  StartJob;
+end;
+
+procedure TzCaptionStudioForm.BtnSaveClick(Sender: TObject);
+begin
+  if FHasResult then
+    begin
+      SaveResultJson('manual save');
+      FStatus := 'Result saved: ' + FJsonPath;
+      FStatusErr := False;
+      UpdateUI;
+    end;
 end;
 
 function TzCaptionStudioForm.ModelId: string;
@@ -397,7 +528,7 @@ begin
       FBmpLoaded := False;
       FStatus := Err;
       FStatusErr := True;
-      Invalidate;
+      UpdateUI;
       Exit;
     end;
   FBmpLoaded := True;
@@ -405,7 +536,7 @@ begin
   AppendLogLine(FLog, 'image loaded: ' + APath + ' (' + IntToStr(w) + 'x' + IntToStr(h) + ')');
   FStatus := 'Image loaded. Click Describe to run captioning.';
   FStatusErr := False;
-  Invalidate;
+  UpdateUI;
 end;
 
 function TzCaptionStudioForm.TryLoadImage(const APath: string; out Err: string): Boolean;
@@ -424,7 +555,7 @@ begin
     begin
       FStatus := err;
       FStatusErr := True;
-      Invalidate;
+      UpdateUI;
     end;
 end;
 
@@ -441,7 +572,7 @@ begin
         begin
           FStatus := 'Please choose an image first';
           FStatusErr := True;
-          Invalidate;
+          UpdateUI;
           Exit;
         end;
     end;
@@ -463,7 +594,7 @@ begin
   FJob.Start;
   FTimer.Enabled := True;
   FlushLog;
-  Invalidate;
+  UpdateUI;
 end;
 
 procedure TzCaptionStudioForm.DoTimer(Sender: TObject);
@@ -532,7 +663,7 @@ begin
     job.Free;
   end;
   FlushLog;
-  Invalidate;
+  UpdateUI;
   if FAuto then
     begin
       FAutoStage := 1;
@@ -545,11 +676,11 @@ procedure TzCaptionStudioForm.AutoAdvance;
 begin
   if FAutoStage = 1 then
     begin
-      Invalidate;
+      UpdateUI;
       Update;
       Application.ProcessMessages;
       Sleep(250);
-      Invalidate;
+      UpdateUI;
       Update;
       Application.ProcessMessages;
       Sleep(150);
@@ -687,7 +818,7 @@ begin
   if h <> FHoverRun then
     begin
       FHoverRun := h;
-      Invalidate;
+      UpdateUI;
     end;
 end;
 
@@ -738,7 +869,7 @@ begin
           begin
             FModelIdx := i;
             if not TaskAllowed(FTaskIdx) then FTaskIdx := 0;
-            Invalidate;
+            UpdateUI;
           end;
         Exit;
       end;
@@ -748,7 +879,7 @@ begin
         if TaskAllowed(i) and (FTaskIdx <> i) then
           begin
             FTaskIdx := i;
-            Invalidate;
+            UpdateUI;
           end;
         Exit;
       end;
@@ -764,7 +895,7 @@ begin
           SaveResultJson('manual save');
           FStatus := 'Result saved: ' + FJsonPath;
           FStatusErr := False;
-          Invalidate;
+          UpdateUI;
         end;
       Exit;
     end;

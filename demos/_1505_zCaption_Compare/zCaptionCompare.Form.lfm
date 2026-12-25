@@ -3,7 +3,6 @@ object CaptionCompareForm: TzCaptionCompareForm
   Height = 899
   Top = 120
   Width = 1280
-  BorderStyle = bsNone
   Caption = 'zCaption Compare'
   ClientHeight = 860
   ClientWidth = 1280
@@ -13,5 +12,223 @@ object CaptionCompareForm: TzCaptionCompareForm
   Font.Name = 'Microsoft YaHei UI'
   KeyPreview = True
   Position = poScreenCenter
-  LCLVersion = '4.8.0.0'
+  OnClose = DoClose
+  OnDestroy = DoDestroy
+  OnShow = DoShow
+  object PanelHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 76
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 1446696
+    ParentBackground = False
+    TabOrder = 0
+    object LblTitle: TLabel
+      Left = 32
+      Top = 8
+      Caption = 'zCaption Compare'
+      Font.Color = clWhite
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object LblSubtitle: TLabel
+      Left = 34
+      Top = 46
+      Caption = 'One image · multi-model / multi-granularity compare · LingoFuse ipc:caption · Pascal / LCL'
+      Font.Color = 10079487
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+    end
+    object LblStatus: TLabel
+      Left = 620
+      Top = 42
+      Width = 420
+      Height = 26
+      AutoSize = False
+      Caption = 'Ready'
+      Font.Color = clWhite
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+      WordWrap = False
+    end
+    object BtnRerun: TButton
+      Left = 1056
+      Top = 14
+      Width = 196
+      Height = 48
+      Caption = 'Run compare'
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      OnClick = BtnRerunClick
+      ParentFont = False
+      TabOrder = 0
+    end
+  end
+  object PanelLeft: TPanel
+    Left = 0
+    Top = 76
+    Width = 424
+    Height = 784
+    Align = alLeft
+    BevelOuter = bvNone
+    Color = 1446696
+    ParentBackground = False
+    TabOrder = 1
+    object LblImage: TLabel
+      Left = 28
+      Top = 20
+      Caption = 'Compare image'
+      Font.Color = clWhite
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object ImgPreview: TImage
+      Left = 28
+      Top = 56
+      Width = 364
+      Height = 400
+      Center = True
+      Proportional = True
+      Stretch = True
+    end
+    object LblInfo: TLabel
+      Left = 28
+      Top = 468
+      Width = 364
+      Height = 44
+      AutoSize = False
+      Caption = 'No image loaded'
+      Font.Color = 14737632
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+      WordWrap = True
+    end
+    object BtnOpen: TButton
+      Left = 28
+      Top = 528
+      Width = 364
+      Height = 46
+      Caption = 'Open image...'
+      OnClick = BtnOpenClick
+      TabOrder = 0
+    end
+    object BtnSample0: TButton
+      Left = 28
+      Top = 586
+      Width = 174
+      Height = 44
+      Caption = 'Sample: park dogs'
+      OnClick = SampleClick
+      TabOrder = 1
+      Tag = 0
+    end
+    object BtnSample1: TButton
+      Left = 218
+      Top = 586
+      Width = 174
+      Height = 44
+      Caption = 'Sample: small dog'
+      OnClick = SampleClick
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+  object PanelRight: TPanel
+    Left = 424
+    Top = 76
+    Width = 856
+    Height = 784
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 1446696
+    ParentBackground = False
+    TabOrder = 2
+    object LblCompare: TLabel
+      Left = 20
+      Top = 16
+      Caption = 'Comparison'
+      Font.Color = clWhite
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object LblRow0: TLabel
+      Left = 20
+      Top = 58
+      Caption = '1. Florence-2-base · caption'
+      Font.Color = clWhite
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object MemoRow0: TMemo
+      Left = 20
+      Top = 86
+      Width = 812
+      Height = 150
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+    object LblRow1: TLabel
+      Left = 20
+      Top = 250
+      Caption = '2. Florence-2-base · detailed'
+      Font.Color = clWhite
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object MemoRow1: TMemo
+      Left = 20
+      Top = 278
+      Width = 812
+      Height = 150
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 1
+      WordWrap = True
+    end
+    object LblRow2: TLabel
+      Left = 20
+      Top = 442
+      Caption = '3. BLIP-base · caption'
+      Font.Color = clWhite
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object MemoRow2: TMemo
+      Left = 20
+      Top = 470
+      Width = 812
+      Height = 150
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 2
+      WordWrap = True
+    end
+  end
+  object TimerAuto: TTimer
+    Enabled = False
+    Interval = 120
+    OnTimer = DoTimer
+    Left = 24
+    Top = 8
+  end
 end

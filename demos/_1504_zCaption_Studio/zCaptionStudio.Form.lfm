@@ -3,7 +3,6 @@ object CaptionStudioForm: TzCaptionStudioForm
   Height = 899
   Top = 120
   Width = 1280
-  BorderStyle = bsNone
   Caption = 'zCaption Studio'
   ClientHeight = 860
   ClientWidth = 1280
@@ -13,5 +12,253 @@ object CaptionStudioForm: TzCaptionStudioForm
   Font.Name = 'Microsoft YaHei UI'
   KeyPreview = True
   Position = poScreenCenter
-  LCLVersion = '4.8.0.0'
+  OnClose = DoClose
+  OnDestroy = DoDestroy
+  OnShow = DoShow
+  object PanelHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 76
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 1446696
+    ParentBackground = False
+    TabOrder = 0
+    object LblTitle: TLabel
+      Left = 32
+      Top = 10
+      Caption = 'zCaption Studio'
+      Font.Color = clWhite
+      Font.Height = -27
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object LblService: TLabel
+      Left = 34
+      Top = 48
+      Caption = 'Connecting to service...'
+      Font.Color = 10079487
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+    end
+  end
+  object PanelLeft: TPanel
+    Left = 0
+    Top = 76
+    Width = 704
+    Height = 784
+    Align = alLeft
+    BevelOuter = bvNone
+    Color = 1446696
+    ParentBackground = False
+    TabOrder = 1
+    object ImgPreview: TImage
+      Left = 32
+      Top = 24
+      Width = 640
+      Height = 500
+      Center = True
+      Proportional = True
+      Stretch = True
+    end
+    object LblImage: TLabel
+      Left = 32
+      Top = 536
+      Caption = 'No image loaded'
+      Font.Color = 14737632
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+    end
+    object BtnOpen: TButton
+      Left = 32
+      Top = 580
+      Width = 180
+      Height = 46
+      Caption = 'Open image...'
+      OnClick = BtnOpenClick
+      TabOrder = 0
+    end
+    object BtnSample0: TButton
+      Left = 224
+      Top = 580
+      Width = 200
+      Height = 46
+      Caption = 'Sample: park dogs'
+      OnClick = SampleClick
+      TabOrder = 1
+      Tag = 0
+    end
+    object BtnSample1: TButton
+      Left = 436
+      Top = 580
+      Width = 200
+      Height = 46
+      Caption = 'Sample: small dog'
+      OnClick = SampleClick
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+  object PanelRight: TPanel
+    Left = 704
+    Top = 76
+    Width = 576
+    Height = 784
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 1446696
+    ParentBackground = False
+    TabOrder = 2
+    object LblModel: TLabel
+      Left = 24
+      Top = 14
+      Caption = 'Model'
+      Font.Color = clWhite
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object LblTask: TLabel
+      Left = 24
+      Top = 116
+      Caption = 'Task'
+      Font.Color = clWhite
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+    end
+    object LblStatus: TLabel
+      Left = 24
+      Top = 592
+      Width = 528
+      Height = 40
+      AutoSize = False
+      Caption = 'Ready'
+      Font.Color = clWhite
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentColor = False
+      WordWrap = True
+    end
+    object BtnModel0: TSpeedButton
+      Left = 24
+      Top = 52
+      Width = 164
+      Height = 46
+      AllowAllUp = True
+      Caption = 'Florence-2-base'
+      GroupIndex = 1
+      OnClick = ModelChipClick
+      TabOrder = 0
+      Tag = 0
+    end
+    object BtnModel1: TSpeedButton
+      Left = 194
+      Top = 52
+      Width = 164
+      Height = 46
+      AllowAllUp = True
+      Caption = 'BLIP-base'
+      GroupIndex = 1
+      OnClick = ModelChipClick
+      TabOrder = 1
+      Tag = 1
+    end
+    object BtnModel2: TSpeedButton
+      Left = 364
+      Top = 52
+      Width = 188
+      Height = 46
+      AllowAllUp = True
+      Caption = 'OFA-CN-base'
+      GroupIndex = 1
+      OnClick = ModelChipClick
+      TabOrder = 2
+      Tag = 2
+    end
+    object BtnTask0: TSpeedButton
+      Left = 24
+      Top = 154
+      Width = 164
+      Height = 46
+      AllowAllUp = True
+      Caption = 'caption'
+      GroupIndex = 2
+      OnClick = TaskChipClick
+      TabOrder = 3
+      Tag = 0
+    end
+    object BtnTask1: TSpeedButton
+      Left = 194
+      Top = 154
+      Width = 164
+      Height = 46
+      AllowAllUp = True
+      Caption = 'detailed'
+      GroupIndex = 2
+      OnClick = TaskChipClick
+      TabOrder = 4
+      Tag = 1
+    end
+    object BtnTask2: TSpeedButton
+      Left = 364
+      Top = 154
+      Width = 188
+      Height = 46
+      AllowAllUp = True
+      Caption = 'more detailed'
+      GroupIndex = 2
+      OnClick = TaskChipClick
+      TabOrder = 5
+      Tag = 2
+    end
+    object BtnRun: TButton
+      Left = 24
+      Top = 222
+      Width = 528
+      Height = 56
+      Caption = 'Describe image'
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      OnClick = BtnRunClick
+      ParentFont = False
+      TabOrder = 6
+    end
+    object MemoResult: TMemo
+      Left = 24
+      Top = 296
+      Width = 528
+      Height = 276
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 7
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object BtnSave: TButton
+      Left = 336
+      Top = 656
+      Width = 216
+      Height = 46
+      Caption = 'Save result JSON'
+      OnClick = BtnSaveClick
+      TabOrder = 8
+    end
+  end
+  object TimerAuto: TTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = DoTimer
+    Left = 24
+    Top = 8
+  end
 end

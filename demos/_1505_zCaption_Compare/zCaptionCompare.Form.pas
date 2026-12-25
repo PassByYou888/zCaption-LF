@@ -16,7 +16,7 @@ unit zCaptionCompare.Form;
 interface
 
 uses
-  SysUtils, Classes, Types, Math, Controls, Forms, Graphics, Dialogs, ExtCtrls,
+  SysUtils, Classes, Types, Math, Controls, Forms, Graphics, Dialogs, ExtCtrls, StdCtrls,
   Windows, FPImage, FPReadJPEG, FPReadPNG, FPReadBMP,
   Z.Core, Z.PascalStrings, Z.UPascalStrings, Z.Json, Z.UnicodeMixedLib,
   Caption.Types, Caption.Json, Caption.Client, Caption.Service.Manager, Caption.Facade,
@@ -40,6 +40,31 @@ type
   end;
 
   TzCaptionCompareForm = class(TForm)
+  published
+    PanelHeader: TPanel;
+    LblTitle: TLabel;
+    LblSubtitle: TLabel;
+    LblStatus: TLabel;
+    BtnRerun: TButton;
+    PanelLeft: TPanel;
+    LblImage: TLabel;
+    ImgPreview: TImage;
+    LblInfo: TLabel;
+    BtnOpen: TButton;
+    BtnSample0: TButton;
+    BtnSample1: TButton;
+    PanelRight: TPanel;
+    LblCompare: TLabel;
+    LblRow0: TLabel;
+    MemoRow0: TMemo;
+    LblRow1: TLabel;
+    MemoRow1: TMemo;
+    LblRow2: TLabel;
+    MemoRow2: TMemo;
+    TimerAuto: TTimer;
+    procedure BtnOpenClick(Sender: TObject);
+    procedure SampleClick(Sender: TObject);
+    procedure BtnRerunClick(Sender: TObject);
   private
     FAuto: Boolean;
     FShotPath, FJsonPath, FLogPath: string;
@@ -64,6 +89,7 @@ type
     RowRects: array[0..ROW_COUNT - 1] of TRect;
     FHoverRun: Boolean;
     procedure BuildLayout;
+    procedure UpdateUI;
     procedure BindEvents;
     procedure LoadImageFile(const APath: string; out Err: string);
     function TryLoadImage(const APath: string; out Err: string): Boolean;
@@ -267,12 +293,6 @@ var
   base: string;
 begin
   inherited Create(AOwner);
-  BorderStyle := bsNone;
-  Position := poScreenCenter;
-  ClientWidth := 1280;
-  ClientHeight := 860;
-  DoubleBuffered := True;
-  Caption := 'zCaption Compare';
   FAuto := HasCmd('auto');
   FShotPath := CmdValue('shot', CapSideFile('screen.png'));
   FJsonPath := CmdValue('json', CapSideFile('result.json'));
@@ -294,8 +314,7 @@ begin
       if not FileExists(base) then base := CapExeDir + 'park_dog.jpg';
       if FileExists(base) then FImagePath := base;
     end;
-  BuildLayout;
-  BindEvents;
+  FTimer := TimerAuto;
   if FImagePath <> '' then
     begin
       base := '';
@@ -326,12 +345,100 @@ end;
 
 procedure TzCaptionCompareForm.BindEvents;
 begin
-  OnPaint := @DoPaint;
-  OnShow := @DoShow;
-  OnClose := @DoClose;
-  OnDestroy := @DoDestroy;
-  OnMouseDown := @DoMouseDown;
-  OnMouseMove := @DoMouseMove;
+  { Events are bound in the .lfm design file; nothing is installed at run time. }
+end;
+
+procedure TzCaptionCompareForm.UpdateUI;
+var
+  i: Integer;
+  m: TMemo;
+  meta, elapsed, body: string;
+
+  procedure SetRow(Idx: Integer; M: TMemo);
+  begin
+    if M = nil then Exit;
+    if FReady[Idx] then
+      begin
+        if FResults[Idx].Ok then
+          begin
+            elapsed := 'infer ' + FormatSec(FResults[Idx].ElapsedMs) + '  ·  wall ' + FormatSec(FResults[Idx].WallMs);
+            meta := 'model=' + FResults[Idx].Model.Text + ' · task=' + FResults[Idx].Task.Text +
+              ' · device=' + FResults[Idx].Device.Text + ' · image ' +
+              IntToStr(FResults[Idx].ImageWidth) + 'x' + IntToStr(FResults[Idx].ImageHeight);
+            M.Text := 'OK · ' + elapsed + LineEnding + string(FResults[Idx].Caption.Text) + LineEnding + meta;
+          end
+        else
+          M.Text := 'Failed: ' + string(FResults[Idx].ErrorCode) + ' · ' + string(FResults[Idx].ErrorMessage);
+      end
+    else if FBusy then
+      M.Text := 'Waiting / running...' + LineEnding + 'model=' + RowModels[Idx] + ' · task=' + RowTasks[Idx]
+    else
+      M.Text := 'Not run yet' + LineEnding + 'model=' + RowModels[Idx] + ' · task=' + RowTasks[Idx];
+  end;
+
+begin
+  if BtnRerun = nil then Exit;
+  BtnRerun.Enabled := not FBusy;
+  if FBusy then BtnRerun.Caption := 'Running...' else BtnRerun.Caption := 'Run compare';
+  BtnOpen.Enabled := not FBusy;
+  BtnSample0.Enabled := not FBusy;
+  BtnSample1.Enabled := not FBusy;
+  LblStatus.Caption := FStatus;
+  if FStatusErr then LblStatus.Font.Color := clRed else LblStatus.Font.Color := clWhite;
+  if FBmpLoaded and (ImgPreview <> nil) then ImgPreview.Picture.Assign(FBmp);
+  if FImagePath <> '' then
+    LblInfo.Caption := ExtractFileName(FImagePath) + LineEnding + IntToStr(FBmp.Width) + ' x ' + IntToStr(FBmp.Height) + ' px'
+  else
+    LblInfo.Caption := 'No image loaded';
+  SetRow(0, MemoRow0);
+  SetRow(1, MemoRow1);
+  SetRow(2, MemoRow2);
+end;
+
+procedure TzCaptionCompareForm.BtnOpenClick(Sender: TObject);
+var
+  dlg: TOpenDialog;
+  err: string;
+begin
+  if FBusy then Exit;
+  dlg := TOpenDialog.Create(Self);
+  try
+    dlg.Filter := 'Images (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp|All files (*.*)|*.*';
+    dlg.Options := [ofFileMustExist];
+    if (FImagePath <> '') and (ExtractFileDir(FImagePath) <> '') then
+      dlg.InitialDir := ExtractFileDir(FImagePath);
+    if dlg.Execute then
+      begin
+        LoadImageFile(dlg.FileName, err);
+        if err <> '' then
+          begin
+            FStatus := err;
+            FStatusErr := True;
+            UpdateUI;
+          end;
+      end;
+  finally
+    dlg.Free;
+  end;
+end;
+
+procedure TzCaptionCompareForm.SampleClick(Sender: TObject);
+begin
+  if FBusy then Exit;
+  PickSample((Sender as TComponent).Tag);
+end;
+
+procedure TzCaptionCompareForm.BtnRerunClick(Sender: TObject);
+begin
+  if FBusy then Exit;
+  if FImagePath = '' then
+    begin
+      FStatus := 'Please choose an image first';
+      FStatusErr := True;
+      UpdateUI;
+    end
+  else
+    StartCompare;
 end;
 
 function TzCaptionCompareForm.RowTitle(Idx: Integer): string;
@@ -382,7 +489,7 @@ begin
       FBmpLoaded := False;
       FStatus := Err;
       FStatusErr := True;
-      Invalidate;
+      UpdateUI;
       Exit;
     end;
   FBmpLoaded := True;
@@ -390,7 +497,7 @@ begin
   AppendLogLine(FLog, 'image loaded: ' + APath + ' (' + IntToStr(w) + 'x' + IntToStr(h) + ')');
   FStatus := 'Image loaded. Click Run compare again to rerun.';
   FStatusErr := False;
-  Invalidate;
+  UpdateUI;
 end;
 
 function TzCaptionCompareForm.TryLoadImage(const APath: string; out Err: string): Boolean;
@@ -410,7 +517,7 @@ begin
     begin
       FStatus := err;
       FStatusErr := True;
-      Invalidate;
+      UpdateUI;
     end;
 end;
 
@@ -436,7 +543,7 @@ begin
   FJob.DoneFlag := False;
   FJob.Start;
   FTimer.Enabled := True;
-  Invalidate;
+  UpdateUI;
 end;
 
 procedure TzCaptionCompareForm.DoTimer(Sender: TObject);
@@ -458,7 +565,7 @@ begin
           FinishJob;
           Exit;
         end;
-      Invalidate;
+      UpdateUI;
       Exit;
     end;
   if FAuto and (FAutoStage = 1) then
@@ -514,7 +621,7 @@ begin
     job.Free;
   end;
   FlushLog;
-  Invalidate;
+  UpdateUI;
   if FAuto then
     begin
       FAutoStage := 1;
@@ -526,11 +633,11 @@ procedure TzCaptionCompareForm.AutoAdvance;
 begin
   if FAutoStage = 1 then
     begin
-      Invalidate;
+      UpdateUI;
       Update;
       Application.ProcessMessages;
       Sleep(250);
-      Invalidate;
+      UpdateUI;
       Update;
       Application.ProcessMessages;
       Sleep(150);
@@ -637,7 +744,7 @@ begin
   if h <> FHoverRun then
     begin
       FHoverRun := h;
-      Invalidate;
+      UpdateUI;
     end;
 end;
 
@@ -685,7 +792,7 @@ begin
         begin
           FStatus := 'Please choose an image first';
           FStatusErr := True;
-          Invalidate;
+          UpdateUI;
         end
       else
         StartCompare;
