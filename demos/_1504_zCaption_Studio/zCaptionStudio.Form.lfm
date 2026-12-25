@@ -155,7 +155,6 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'Florence-2-base'
       GroupIndex = 1
       OnClick = ModelChipClick
-      TabOrder = 0
       Tag = 0
     end
     object BtnModel1: TSpeedButton
@@ -167,7 +166,6 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'BLIP-base'
       GroupIndex = 1
       OnClick = ModelChipClick
-      TabOrder = 1
       Tag = 1
     end
     object BtnModel2: TSpeedButton
@@ -179,7 +177,6 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'OFA-CN-base'
       GroupIndex = 1
       OnClick = ModelChipClick
-      TabOrder = 2
       Tag = 2
     end
     object BtnTask0: TSpeedButton
@@ -191,7 +188,6 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'caption'
       GroupIndex = 2
       OnClick = TaskChipClick
-      TabOrder = 3
       Tag = 0
     end
     object BtnTask1: TSpeedButton
@@ -203,7 +199,6 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'detailed'
       GroupIndex = 2
       OnClick = TaskChipClick
-      TabOrder = 4
       Tag = 1
     end
     object BtnTask2: TSpeedButton
@@ -215,7 +210,6 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'more detailed'
       GroupIndex = 2
       OnClick = TaskChipClick
-      TabOrder = 5
       Tag = 2
     end
     object BtnRun: TButton

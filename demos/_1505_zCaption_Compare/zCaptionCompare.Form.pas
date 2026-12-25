@@ -65,6 +65,10 @@ type
     procedure BtnOpenClick(Sender: TObject);
     procedure SampleClick(Sender: TObject);
     procedure BtnRerunClick(Sender: TObject);
+    procedure DoShow(Sender: TObject);
+    procedure DoTimer(Sender: TObject);
+    procedure DoClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure DoDestroy(Sender: TObject);
   private
     FAuto: Boolean;
     FShotPath, FJsonPath, FLogPath: string;
@@ -99,10 +103,6 @@ type
     procedure AutoAdvance;
     procedure SaveResultJson(const ExtraShot: string);
     procedure FlushLog;
-    procedure DoShow(Sender: TObject);
-    procedure DoTimer(Sender: TObject);
-    procedure DoClose(Sender: TObject; var CloseAction: TCloseAction);
-    procedure DoDestroy(Sender: TObject);
     procedure DoMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure DoMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
     procedure DoPaint(Sender: TObject);

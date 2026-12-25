@@ -38,7 +38,7 @@ object CaptionCompareForm: TzCaptionCompareForm
     object LblSubtitle: TLabel
       Left = 34
       Top = 46
-      Caption = 'One image · multi-model / multi-granularity compare · LingoFuse ipc:caption · Pascal / LCL'
+      Caption = 'One image · 3 configs · LingoFuse ipc:caption · Pascal / LCL'
       Font.Color = 10079487
       Font.Height = -15
       Font.Name = 'Microsoft YaHei UI'
@@ -46,9 +46,9 @@ object CaptionCompareForm: TzCaptionCompareForm
     end
     object LblStatus: TLabel
       Left = 620
-      Top = 42
+      Top = 50
       Width = 420
-      Height = 26
+      Height = 22
       AutoSize = False
       Caption = 'Ready'
       Font.Color = clWhite

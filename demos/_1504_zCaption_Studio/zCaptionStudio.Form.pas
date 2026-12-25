@@ -69,6 +69,10 @@ type
     procedure TaskChipClick(Sender: TObject);
     procedure BtnRunClick(Sender: TObject);
     procedure BtnSaveClick(Sender: TObject);
+    procedure DoShow(Sender: TObject);
+    procedure DoTimer(Sender: TObject);
+    procedure DoClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure DoDestroy(Sender: TObject);
   private
     FAuto: Boolean;
     FShotPath, FJsonPath, FLogPath: string;
@@ -109,10 +113,6 @@ type
     procedure AutoAdvance;
     procedure SaveResultJson(const ExtraShot: string);
     procedure FlushLog;
-    procedure DoShow(Sender: TObject);
-    procedure DoTimer(Sender: TObject);
-    procedure DoClose(Sender: TObject; var CloseAction: TCloseAction);
-    procedure DoDestroy(Sender: TObject);
     procedure DoMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure DoMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
     procedure DoPaint(Sender: TObject);
@@ -374,6 +374,12 @@ begin
   BtnTask0.Down := FTaskIdx = 0;
   BtnTask1.Down := FTaskIdx = 1;
   BtnTask2.Down := FTaskIdx = 2;
+  if (FModelIdx = 0) then BtnModel0.Font.Style := [fsBold] else BtnModel0.Font.Style := [];
+  if (FModelIdx = 1) then BtnModel1.Font.Style := [fsBold] else BtnModel1.Font.Style := [];
+  if (FModelIdx = 2) then BtnModel2.Font.Style := [fsBold] else BtnModel2.Font.Style := [];
+  if (FTaskIdx = 0) then BtnTask0.Font.Style := [fsBold] else BtnTask0.Font.Style := [];
+  if (FTaskIdx = 1) then BtnTask1.Font.Style := [fsBold] else BtnTask1.Font.Style := [];
+  if (FTaskIdx = 2) then BtnTask2.Font.Style := [fsBold] else BtnTask2.Font.Style := [];
   BtnTask1.Enabled := TaskAllowed(1);
   BtnTask2.Enabled := TaskAllowed(2);
   BtnRun.Enabled := not FBusy;
