@@ -242,3 +242,11 @@ Demo numbers keep the z-series convention: 1503 console, 1504 Studio, 1505 Compa
 - QQ: 600585
 - GitHub: [PassByYou888](https://github.com/PassByYou888)
 - ModelScope: [PassByYou888](https://www.modelscope.cn/models/PassByYou888)
+
+<!-- ZMODELS:START -->
+## Available Models (ModelScope PassByYou888)
+
+The local models used by this project are hosted by [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) on ModelScope (7 applicable models). See [MODELS.md](MODELS.md) for each model's role in this project, upstream origin, license and download command. Web archive: [zpascal.net/models.html](https://zpascal.net/models.html).
+
+Applicable models: `qwen3.5-9b-gguf`, `qwen3-vl-4b-instruct-gguf`, `qwen3-vl-8b-instruct-gguf`, `qwen2.5-vl-7b-instruct-gguf`, `paddleocr-vl-1.8-gguf`, `pp-doclayout-v4`, `qwen2.5-vl-3b-instruct-gguf`
+<!-- ZMODELS:END -->
