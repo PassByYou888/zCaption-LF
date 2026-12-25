@@ -22,7 +22,7 @@ Model weights are downloaded from seven public ModelScope mirror repositories ow
 
 - **LingoFuse native runtime**: `LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`. `scripts/fetch_runtime.ps1 -Source <dir>` copies them from a local LingoFuse distribution; they are not committed to Git. LingoFuse is MIT; mimalloc is MIT (https://github.com/microsoft/mimalloc).
 - **Python worker dependencies**: PyTorch 2.16.0 and torchvision 0.29.2 (BSD-3-Clause, https://github.com/pytorch/pytorch), Transformers 4.46.3 (Apache-2.0, https://github.com/huggingface/transformers), timm 1.0.32 (Apache-2.0), einops 0.8.2 (MIT), Pillow (HPND), numpy (BSD-3-Clause) and their transitive packages listed in `requirements/worker-caption-py311.txt` (Florence-2 / BLIP), `requirements/worker-ofa-py311.txt` (OFA-CN) and `requirements/worker-mplug-py311.txt` (mPLUG; ModelScope 1.40.3, open_clip_torch 4.3.0, OpenCV headless 5.1.0, librosa 0.10.1). Users install them from official distributions; this repository does not bundle them.
-- **Pascal toolchain**: Lazarus and Free Pascal Compiler (GPL/LGPL with linking exception) are not distributed here. The Z core library units referenced through the compiler configuration are not redistributed here either.
+- **Pascal toolchain**: Lazarus and Free Pascal Compiler (GPL/LGPL with linking exception) are not distributed here. The complete Z core library source copy is bundled at `demos\zcore` and used under its upstream license.
 - **Downloader**: `download_models.py`, `scripts/download_models.py` and the model manifest use only the Python standard library.
 
 ## 4. Notes

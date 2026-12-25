@@ -36,7 +36,7 @@ The Chinese mPLUG base model uses a separate Python 3.11 environment, `${CAPTION
 
 - Lazarus 2.x with FPC 3.2.2, x86-64 Windows target (the release was compiled and linked with `lazbuild`).
 - LCL, FCL-Image (`FPImage`, `FPReadJPEG`, `FPReadPNG`, `FPReadBMP`) for the two window demos.
-- Z core library headers/units referenced through the compiler configuration (`Z.UPascalStrings`, `Z.Json`, `Z.UnicodeMixedLib`, `Z.Core`, `Z.Status`, `Z.Net` support units). The repository does not redistribute Z core source.
+- Z core library headers/units (`Z.UPascalStrings`, `Z.Json`, `Z.UnicodeMixedLib`, `Z.Core`, `Z.Status`, `Z.Net` support units), bundled in `demos\zcore`. The repository does not redistribute Z core source.
 - Bundled LingoFuse Pascal bindings: `clients/pascal/lf/lingofuse_import.pas` and `lingofuse_helper.pas`; demo-local copies live in `demos/common/` together with the `Caption.*.pas` units.
 
 ## 4. Data-root layout

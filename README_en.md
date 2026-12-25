@@ -155,7 +155,7 @@ A Chinese call returns the same envelope with `"caption": "带着狗狗去旅行
 - **OFA-CN runtime**: the upstream OFA repository is not bundled here; setup clones it into `${CAPTION_LAB_ROOT}/repos/OFA` under its Apache-2.0 license. `src/captionlf/workers/_ofa_compat.py` is original, inference-only compatibility code written for this project (no fairseq source copied); it implements the small public interface subset OFA captioning calls. In 0.2.0 both OFA-CN models were enabled and verified on CPU with real photos; the Chinese mPLUG base model is integrated through `src/captionlf/workers/mplug.py` and a separate `envs/mplug` Python 3.11 environment (`requirements/worker-mplug-py311.txt`).
 - **LingoFuse bindings and DLL runtime**: MIT, full text in `LICENSES/lingofuse-MIT.txt`. The DLL binaries are not redistributed here. mimalloc is MIT.
 - **PyTorch, Transformers, timm, einops and other Python packages**: installed by the user from their official distributions and not bundled in this repository; each retains its own license and attribution obligations.
-- **Pascal toolchain and Z core library**: Lazarus/FPC and the Z core library are not redistributed here; users install them under their own licenses.
+- **Pascal toolchain**: Lazarus/FPC is not redistributed here; users install it under its own license. The complete Z core library source copy is bundled in the repository at `demos\zcore` and used under its upstream license.
 - **Demo photos**: two real photos from Pexels under the Pexels License (free to use; attribution given in `demos/README.md`). No AI-generated photo is presented as a real scene.
 - **Compliance notes**: this repository does not include third-party GPLv3 engine binaries or model weights; all model and runtime licenses are permissive (MIT, BSD-3-Clause, Apache-2.0). Before commercial redistribution, re-check the upstream model repository pages and the installed Python packages, and retain all attribution and license texts listed in `THIRD_PARTY_NOTICES.md`.
 
@@ -182,7 +182,7 @@ Why Python 3.11: Florence-2's remote code uses `transformers` 4.46.x and is not 
 
 LingoFuse: the Python worker's service loop uses the `vendor/lingofuse` Python binding plus the four native DLLs (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`) kept in `deploy/` or `Binary/`; they are not stored in Git. The console tool and smoke test work with `deploy/`; the Pascal demos look for the DLLs next to their executables in `Binary/`.
 
-Pascal toolchain: Lazarus 2.x with FPC 3.2.2 (x86-64) and the Z core library (`zcorelib`) units already referenced by `fpc.cfg`. The demos use LCL, FCL-Image and the bundled `lingofuse_import.pas` / `lingofuse_helper.pas`. No Delphi-only feature is required.
+Pascal toolchain: Lazarus 2.x with FPC 3.2.2 (x86-64) and the complete Z core library units bundled at `demos\zcore`. The demos use LCL, FCL-Image and the bundled `lingofuse_import.pas` / `lingofuse_helper.pas`. No Delphi-only feature is required.
 
 ## Technical systems
 
@@ -242,11 +242,3 @@ Demo numbers keep the z-series convention: 1503 console, 1504 Studio, 1505 Compa
 - QQ: 600585
 - GitHub: [PassByYou888](https://github.com/PassByYou888)
 - ModelScope: [PassByYou888](https://www.modelscope.cn/models/PassByYou888)
-
-<!-- ZMODELS:START -->
-## Available Models (ModelScope PassByYou888)
-
-The local models used by this project are hosted by [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) on ModelScope (7 applicable models). See [MODELS.md](MODELS.md) for each model's role in this project, upstream origin, license and download command. Web archive: [zpascal.net/models.html](https://zpascal.net/models.html).
-
-Applicable models: `qwen3.5-9b-gguf`, `qwen3-vl-4b-instruct-gguf`, `qwen3-vl-8b-instruct-gguf`, `qwen2.5-vl-7b-instruct-gguf`, `paddleocr-vl-1.8-gguf`, `pp-doclayout-v4`, `qwen2.5-vl-3b-instruct-gguf`
-<!-- ZMODELS:END -->

@@ -19,7 +19,7 @@
                 </Target>
                 <SearchPaths>
                     <IncludeFiles Value="$(ProjOutDir)"/>
-                    <OtherUnitFiles Value="..\common"/>
+                    <OtherUnitFiles Value="..\common;..\zcore"/>
                     <UnitOutputDirectory Value="..\..\Temp\dcu\zCaption_CLI"/>
                 </SearchPaths>
                 <CodeGeneration>
@@ -49,7 +49,7 @@
                 </Target>
                 <SearchPaths>
                     <IncludeFiles Value="$(ProjOutDir)"/>
-                    <OtherUnitFiles Value="..\common"/>
+                    <OtherUnitFiles Value="..\common;..\zcore"/>
                     <UnitOutputDirectory Value="..\..\Temp\dcu\zCaption_CLI"/>
                 </SearchPaths>
                 <CodeGeneration>
@@ -97,7 +97,7 @@
       </Target>
       <SearchPaths>
           <IncludeFiles Value="$(ProjOutDir)"/>
-          <OtherUnitFiles Value="..\common"/>
+          <OtherUnitFiles Value="..\common;..\zcore"/>
           <UnitOutputDirectory Value="..\..\Temp\dcu\zCaption_CLI"/>
       </SearchPaths>
       <CodeGeneration>

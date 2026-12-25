@@ -25,7 +25,7 @@ discover '_1503_zCaption_CLI' begin
   missing  = generate;
   existing = correct;
   kind     = console;
-  unitpath = 'common';
+  unitpath = 'common', 'zcore';
   output   = '..\Binary';
   intdir   = '..\..\Temp\dcu\${project}';
 end
@@ -37,7 +37,7 @@ discover '_1504_zCaption_Studio' begin
   missing  = generate;
   existing = correct;
   kind     = lcl;
-  unitpath = 'common';
+  unitpath = 'common', 'zcore';
   output   = '..\Binary';
   intdir   = '..\..\Temp\dcu\${project}';
 end
@@ -48,7 +48,7 @@ discover '_1505_zCaption_Compare' begin
   missing  = generate;
   existing = correct;
   kind     = lcl;
-  unitpath = 'common';
+  unitpath = 'common', 'zcore';
   output   = '..\Binary';
   intdir   = '..\..\Temp\dcu\${project}';
 end

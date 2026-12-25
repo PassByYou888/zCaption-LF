@@ -7,7 +7,7 @@ This guide walks a fresh checkout to a verified caption call and to the three Pa
 - Windows x64.
 - Python 3.10+ on the host for the service process and standard-library tools (verification used Python 3.13).
 - A separate Python 3.11 interpreter and virtual environment for model workers.
-- Git, and optionally Lazarus/FPC 3.2.2 (`lazbuild`) plus the Z core library compiler configuration for the Pascal demos.
+- Git, and optionally Lazarus/FPC 3.2.2 (`lazbuild`) for the Pascal demos (the complete Z core units are bundled in `demos\zcore`).
 - The four LingoFuse native DLLs from a LingoFuse distribution directory.
 - Around 14 GB of free disk space for all seven model directories (about 5 GB if you download only the four English models).
 
