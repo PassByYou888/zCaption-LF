@@ -104,6 +104,8 @@ var
 
 implementation
 
+{$R *.lfm}
+
 function PickStr(Cond: Boolean; const A, B: string): string;
 begin
   if Cond then Result := A else Result := B;

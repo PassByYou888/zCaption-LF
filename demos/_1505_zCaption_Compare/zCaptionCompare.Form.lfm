@@ -1,0 +1,17 @@
+object CaptionCompareForm: TzCaptionCompareForm
+  Left = 320
+  Height = 899
+  Top = 120
+  Width = 1280
+  BorderStyle = bsNone
+  Caption = 'zCaption Compare'
+  ClientHeight = 860
+  ClientWidth = 1280
+  Color = 1446696
+  DoubleBuffered = True
+  Font.Height = -17
+  Font.Name = 'Microsoft YaHei UI'
+  KeyPreview = True
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+end

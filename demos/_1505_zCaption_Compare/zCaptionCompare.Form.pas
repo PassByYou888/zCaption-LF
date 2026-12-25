@@ -96,6 +96,8 @@ var
 
 implementation
 
+{$R *.lfm}
+
 const
   RowModels: array[0..ROW_COUNT - 1] of string = ('florence-2-base', 'florence-2-base', 'blip-base');
   RowTasks: array[0..ROW_COUNT - 1] of string = ('caption', 'detailed', 'caption');
