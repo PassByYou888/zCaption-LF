@@ -246,3 +246,11 @@ Pascal 工具链：Lazarus 2.x 配 FPC 3.2.2（x86-64），以及随仓放在 `d
 - QQ：600585
 - GitHub：[PassByYou888](https://github.com/PassByYou888)
 - ModelScope：[PassByYou888](https://www.modelscope.cn/models/PassByYou888)
+
+<!-- ZMODELS:START -->
+## 可用大模型（ModelScope PassByYou888）
+
+本项目的本地大模型由 [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) 托管在 ModelScope，共 7 个适用模型；每个模型在本项目中的作用、原始发源地（上游）、许可与下载命令见 [MODELS.md](MODELS.md)，网站存档见 [zpascal.net/models.html](https://zpascal.net/models.html)。
+
+适用模型：`qwen3.5-9b-gguf`、`qwen3-vl-4b-instruct-gguf`、`qwen3-vl-8b-instruct-gguf`、`qwen2.5-vl-7b-instruct-gguf`、`paddleocr-vl-1.8-gguf`、`pp-doclayout-v4`、`qwen2.5-vl-3b-instruct-gguf`
+<!-- ZMODELS:END -->
