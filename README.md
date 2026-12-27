@@ -188,6 +188,28 @@ LingoFuse：Python worker 的服务循环使用 `vendor/lingofuse` Python 绑定
 
 Pascal 工具链：Lazarus 2.x 配 FPC 3.2.2（x86-64），以及随仓放在 `demos\zcore` 的完整 Z 核心库单元。演示使用 LCL、FCL-Image 与随仓的 `lingofuse_import.pas` / `lingofuse_helper.pas`。不需要任何 Delphi 专属特性。
 
+## Z 系工具体系与仓库互链
+
+- 工具体系底座：Z-AgentHub（含 Z-AgentHub RAG 信息支持子系统）。
+- 依赖 Z-AgentHub 的工具：Z-AgentHub RAG、Z-AgentChat、ZSearch Studio、zWiki-LF。
+- 层级关系：Z-AgentChat 是最高层应用；其下为中间层 ZSearch Studio；底座为 Z-AgentHub（含 RAG）。
+- 检索链路：Z-AgentChat 触发搜索时，把搜索请求转给 ZSearch Studio；ZSearch Studio 按当前环境决定是否检索 zWiki-LF，并同时把查询转给 Z-AgentHub RAG。
+- 本仓库定位：本仓库是 Z 系工具体系中的工具之一，不直接参与 Z-AgentChat → ZSearch Studio → zWiki-LF / Z-AgentHub RAG 的检索链。
+
+### 其他 Z 系工具仓库
+
+- Z-Studio Desktop：https://github.com/PassByYou888/Z-Studio
+- Z-AgentHub（含 RAG）：https://github.com/PassByYou888/Z-AgentHub
+- Z-AgentChat：https://github.com/PassByYou888/Z-AgentChat
+- ZSearch Studio：https://github.com/PassByYou888/ZSearch-Studio
+- Z-MediaStudio：https://github.com/PassByYou888/Z-MediaStudio
+- Z.ImLang Studio：https://github.com/PassByYou888/Z-ImLang
+- zWiki-LF：https://github.com/PassByYou888/zWiki-LF
+- zFileTunnel-LF：https://github.com/PassByYou888/zFileTunnel-LF
+- Z-Snap：https://github.com/PassByYou888/Z-Snap
+- zSDCPP-LF（zSDStudio）：https://github.com/PassByYou888/zSDCPP-LF
+- zShell（远程执行工作室）：https://github.com/PassByYou888/zShell
+
 ## 技术体系
 
 - **S17 AI 系统** —— 图像描述模型集成（Florence-2、BLIP、带只做推理 fairseq 兼容层的 OFA-CN）、模型清单、worker 监管，以及面向英文与中文的 `caption.caption` 推理能力。
