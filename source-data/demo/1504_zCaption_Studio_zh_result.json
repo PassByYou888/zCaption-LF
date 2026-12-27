@@ -1,14 +1,14 @@
 {
   "ok" : true,
-  "image" : "<data-root>/assets/park_dog.jpg",
+  "image" : "demos/assets/park_dog.jpg",
   "caption" : "带着狗狗去旅行",
-  "status" : "Done: ofa-cn-base in 6.07 s",
+  "status" : "Done: ofa-cn-base in 5.24 s",
   "data" : {
     "model" : "ofa-cn-base",
     "task" : "caption",
     "device" : "cpu",
-    "elapsed_ms" : 6.0661999999999998E+003,
-    "wall_ms" : 6.1026999999999998E+003,
+    "elapsed_ms" : 5.2400000000000000E+003,
+    "wall_ms" : 1.6702900000000001E+004,
     "image_width" : 1280,
     "image_height" : 853,
     "max_new_tokens" : 40,
@@ -16,8 +16,8 @@
     "error_message" : ""
   },
   "evidence" : {
-    "screenshot" : "<repo>/Binary/_1504_zCaption_Studio_zh_screen.png",
-    "screenshot_detail" : "True 1280x860",
+    "screenshot" : "<repo>",
+    "screenshot_detail" : "True 1296x938",
     "service" : "v0.2.0 connected"
   }
 }

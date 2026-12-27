@@ -119,14 +119,16 @@ var
   buf: array[0..2047] of WideChar;
   n: DWORD;
   ws: WideString;
+  u: UnicodeString;
 begin
   Result := '';
   ws := WideString(Name);
   n := GetEnvironmentVariableW(PWideChar(ws), @buf[0], Length(buf));
   if (n > 0) and (n < DWORD(Length(buf))) then
     begin
-      buf[n] := #0;
-      Result := UTF8Encode(WideString(@buf[0]));
+      SetLength(u, n);
+      Move(buf[0], u[1], n * 2);
+      Result := UTF8Encode(u);
     end;
 end;
 {$ELSE}

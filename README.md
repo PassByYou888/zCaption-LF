@@ -33,11 +33,11 @@ zCaption-LF 把一张普通照片变成一句简短、自然的场景描述。�
   - OFA-CN-large：`美丽的女人和她的狗`（18.9 秒）与 `可爱狗狗项链，让你的爱`（20.0 秒）。
   - mPLUG-CN-base：`一个穿着黑色衬衫和牛仔裤的女人带着两只狗在树林里散步` 与 `一只棕色的狗站在人行道上。`（中文 `caption`）。
   - 完整日志：`source-data/demo/all_models_cpu.log`（0.2.0 六模型运行）与 `source-data/demo/all_models_7_cpu.log`（七模型中文运行）；结构化结果：`all_models_cpu.json` 与 `all_models_7_cpu.json`。
-- Pascal CLI 演示 1503（中文）：`--model=ofa-cn-base --task=caption` → `caption[ofa-cn-base / caption]: 带着狗狗去旅行`，推理 5.90 秒，实际耗时 5.94 秒，1280x853；截图 `demos/screenshots/1503_pascal_cli_zh.jpg`。
-- Pascal Studio 演示 1504（中文）：`--model=ofa-cn-base --auto` → 描述 `带着狗狗去旅行`，推理 6.07 秒，截图已保存并目视检查（`demos/screenshots/1504_pascal_studio_zh.jpg`）。
-- Pascal CLI 演示 1503（英文，0.1.0 证据）：`A woman walking her dogs through the woods.`，推理 2.96 秒，实际耗时 2.98 秒，1280x853。
-- Pascal Studio 演示 1504（英文，0.1.0 证据）：一键窗口在 2.73 秒内产出同一描述，截图已保存并目视检查。
-- Pascal 对比演示 1505（英文，0.1.0 证据）：同一照片三行：Florence-2-base `caption` 2.89 秒、Florence-2-base `detailed` 3.72 秒、BLIP-base `caption` 2.73 秒。
+- Pascal CLI 演示 1503（中文，2026-12-28 重跑采集）：`--model=ofa-cn-base --task=caption` → `caption[ofa-cn-base / caption]: 带着狗狗去旅行`，推理 5.00 秒，实际耗时 5.04 秒，1280x853；截图 `demos/screenshots/1503_pascal_cli_zh.jpg`。
+- Pascal Studio 演示 1504（中文，2026-12-28 重跑采集）：`--model=ofa-cn-base --auto` → 描述 `带着狗狗去旅行`，推理 5.24 秒，截图已保存并目视检查（`demos/screenshots/1504_pascal_studio_zh.jpg`）。
+- Pascal CLI 演示 1503（英文，2026-12-28 重跑采集）：`A woman walking her dogs through the woods.`，推理 2.42 秒，实际耗时 2.44 秒，1280x853。
+- Pascal Studio 演示 1504（英文，2026-12-28 重跑采集）：一键窗口在 2.61 秒内产出同一描述，截图已保存并目视检查（`demos/screenshots/1504_pascal_studio.jpg`）。
+- Pascal 对比演示 1505（2026-12-28 重跑采集）：同一照片三行：Florence-2-base `caption` 2.41 秒、Florence-2-base `detailed` 3.17 秒、BLIP-base `caption` 5.75 秒；截图 `demos/screenshots/1505_pascal_compare.jpg`。
 - `python scripts/download_models.py --check --hash` → 7 个完整模型目录、51 个文件，SHA-256 全部一致，共 14,566,397,945 字节（13.57 GiB）。
 - 对服务、worker、脚本与测试运行 `python -m compileall` → 退出码 0。
 - `scripts/build_pascal_demo.ps1` → 3 个 Lazarus/FPC 演示工程全部重新构建并链接成功（Studio 含 `OFA-CN-base` 模型芯片），退出码 0。

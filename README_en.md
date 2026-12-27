@@ -33,11 +33,11 @@ All numbers below come from real runs on a single Windows x64 CPU machine with P
   - OFA-CN-large: `美丽的女人和她的狗` (18.9 s) and `可爱狗狗项链，让你的爱` (20.0 s).
   - mPLUG-CN-base: `一个穿着黑色衬衫和牛仔裤的女人带着两只狗在树林里散步` and `一只棕色的狗站在人行道上。` (Chinese `caption`).
   - Full log: `source-data/demo/all_models_cpu.log` (0.2.0 six-model run) and `source-data/demo/all_models_7_cpu.log` (seven-model Chinese run); structured results: `all_models_cpu.json` and `all_models_7_cpu.json`.
-- Pascal CLI Demo 1503 (Chinese): `--model=ofa-cn-base --task=caption` → `caption[ofa-cn-base / caption]: 带着狗狗去旅行`, inference 5.90 s, wall 5.94 s, 1280x853; screenshot `demos/screenshots/1503_pascal_cli_zh.jpg`.
-- Pascal Studio Demo 1504 (Chinese): `--model=ofa-cn-base --auto` → caption `带着狗狗去旅行`, inference 6.07 s, screenshot captured and visually checked (`demos/screenshots/1504_pascal_studio_zh.jpg`).
-- Pascal CLI Demo 1503 (English, 0.1.0 evidence): `A woman walking her dogs through the woods.`, inference 2.96 s, wall 2.98 s, 1280x853.
-- Pascal Studio Demo 1504 (English, 0.1.0 evidence): one-click window produced the same caption in 2.73 s, screenshot saved and visually checked.
-- Pascal Compare Demo 1505 (English, 0.1.0 evidence): three rows on the same photo: Florence-2-base `caption` 2.89 s, Florence-2-base `detailed` 3.72 s, BLIP-base `caption` 2.73 s.
+- Pascal CLI Demo 1503 (Chinese, re-captured 2026-12-28): `--model=ofa-cn-base --task=caption` → `caption[ofa-cn-base / caption]: 带着狗狗去旅行`, inference 5.00 s, wall 5.04 s, 1280x853; screenshot `demos/screenshots/1503_pascal_cli_zh.jpg`.
+- Pascal Studio Demo 1504 (Chinese, re-captured 2026-12-28): `--model=ofa-cn-base --auto` → caption `带着狗狗去旅行`, inference 5.24 s, screenshot captured and visually checked (`demos/screenshots/1504_pascal_studio_zh.jpg`).
+- Pascal CLI Demo 1503 (English, re-captured 2026-12-28): `A woman walking her dogs through the woods.`, inference 2.42 s, wall 2.44 s, 1280x853.
+- Pascal Studio Demo 1504 (English, re-captured 2026-12-28): one-click window produced the same caption in 2.61 s, screenshot saved and visually checked (`demos/screenshots/1504_pascal_studio.jpg`).
+- Pascal Compare Demo 1505 (re-captured 2026-12-28): three rows on the same photo: Florence-2-base `caption` 2.41 s, Florence-2-base `detailed` 3.17 s, BLIP-base `caption` 5.75 s; screenshot `demos/screenshots/1505_pascal_compare.jpg`.
 - `python scripts/download_models.py --check --hash` → 7 complete model directories, 51 files, SHA-256 all matching, 14,566,397,945 bytes (13.57 GiB).
 - `python -m compileall` on the service, workers, scripts and tests → exit code 0.
 - `scripts/build_pascal_demo.ps1` → all three Lazarus/FPC demo projects rebuilt and linked (Studio includes the `OFA-CN-base` model chip), exit code 0.

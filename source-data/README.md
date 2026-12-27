@@ -15,14 +15,14 @@ This folder archives sanitized evidence from the real runs used to verify zCapti
   - OFA-CN-large (Chinese): `美丽的女人和她的狗` (18.9 s) and `可爱狗狗项链，让你的爱` (20.0 s).
   - Final line `ALL_MODELS_SMOKE PASS (16/16)`. The structured JSON also records `generated_at`, endpoint, model list and per-result `ok` flags, timings and captions.
 - `all_models_7_cpu.log` and `all_models_7_cpu.json` — seven-model Chinese update: real output of `python tests/all_models_smoke.py ipc:caption --json-out source-data/demo/all_models_7_cpu.json` against the running service with default `ofa-cn-base`; 7 models, 18/18 calls passed, 0 failures. Adds mPLUG Chinese captions `一个穿着黑色衬衫和牛仔裤的女人带着两只狗在树林里散步` and `一只棕色的狗站在人行道上。`. Final line `ALL_MODELS_SMOKE PASS (18/18)`.
-- `1503_zCaption_CLI_result.json` and `1503_zCaption_CLI_run.log` — 0.1.0 baseline: real Pascal CLI demo run (Florence-2-base / caption, 2.96 s inference, wall 2.98 s, 1280x853). The terminal screenshot `demos/screenshots/1503_pascal_cli.jpg` is rendered directly from this log.
-- `1503_zCaption_CLI_zh_result.json` and `1503_zCaption_CLI_zh_run.log` — 0.2.0 Chinese run: `--model=ofa-cn-base --task=caption`, service v0.2.0, caption `带着狗狗去旅行`, inference 5.90 s, wall 5.94 s, 1280x853. The terminal screenshot `demos/screenshots/1503_pascal_cli_zh.jpg` is rendered from this log.
-- `1504_zCaption_Studio_result.json` and `1504_zCaption_Studio_run.log` — 0.1.0 baseline: real Studio auto run: caption `A woman walking her dogs through the woods.`, inference 2.73 s, screenshot captured 1280x860 (the PNG was archived only transiently; the committed JPG is in `demos/screenshots/`).
-- `1504_zCaption_Studio_zh_result.json` and `1504_zCaption_Studio_zh_run.log` — 0.2.0 Chinese Studio run: `--auto --model=ofa-cn-base`, caption `带着狗狗去旅行`, inference 6.07 s, service v0.2.0 connected, screenshot 1280x860; committed JPG `demos/screenshots/1504_pascal_studio_zh.jpg`.
-- `1505_zCaption_Compare_result.json` and `1505_zCaption_Compare_run.log` — 0.1.0 baseline: real Compare auto run: three rows, all `ok: true`:
-  - Florence-2-base `caption`: `A woman walking her dogs through the woods.` (2.89 s)
-  - Florence-2-base `detailed`: `In this image we can see a woman standing on the ground and holding the belts of the dogs. We can also see some grass, a group of trees and the sky which looks cloudy.` (3.72 s)
-  - BLIP-base `caption`: `a woman walking two dogs in a field` (2.73 s)
+- `1503_zCaption_CLI_result.json` and `1503_zCaption_CLI_run.log` — re-captured 2026-12-28 on the 0.2.0 seven-model service: real Pascal CLI demo run (Florence-2-base / caption, `A woman walking her dogs through the woods.`, 2.42 s inference, wall 2.44 s, 1280x853). The terminal screenshot `demos/screenshots/1503_pascal_cli.jpg` is rendered directly from this log.
+- `1503_zCaption_CLI_zh_result.json` and `1503_zCaption_CLI_zh_run.log` — re-captured 2026-12-28 on the 0.2.0 seven-model service: `--model=ofa-cn-base --task=caption`, caption `带着狗狗去旅行`, inference 5.00 s, wall 5.04 s, 1280x853. The terminal screenshot `demos/screenshots/1503_pascal_cli_zh.jpg` is rendered from this log.
+- `1504_zCaption_Studio_result.json` and `1504_zCaption_Studio_run.log` — re-captured 2026-12-28: real Studio auto run with the relative asset path `demos\assets\park_dog.jpg`: caption `A woman walking her dogs through the woods.`, inference 2.61 s, screenshot captured 1296x938 (`demos/screenshots/1504_pascal_studio.jpg`).
+- `1504_zCaption_Studio_zh_result.json` and `1504_zCaption_Studio_zh_run.log` — re-captured 2026-12-28: Chinese Studio run `--auto --model=ofa-cn-base`, caption `带着狗狗去旅行`, inference 5.24 s, service v0.2.0 connected, screenshot 1296x938 (`demos/screenshots/1504_pascal_studio_zh.jpg`).
+- `1505_zCaption_Compare_result.json` and `1505_zCaption_Compare_run.log` — re-captured 2026-12-28: real Compare auto run, three rows, all `ok: true`, screenshot 1296x938 (`demos/screenshots/1505_pascal_compare.jpg`):
+  - Florence-2-base `caption`: `A woman walking her dogs through the woods.` (2.41 s)
+  - Florence-2-base `detailed`: `In this image we can see a woman standing on the ground and holding the belts of the dogs. We can also see some grass, a group of trees and the sky which looks cloudy.` (3.17 s)
+  - BLIP-base `caption`: `a woman walking two dogs in a field` (5.75 s)
 
 ## models/
 
@@ -31,7 +31,7 @@ This folder archives sanitized evidence from the real runs used to verify zCapti
 
 ## manifests
 
-- `screenshots_manifest.json` — file names, byte sizes, SHA-256, dimensions (1280x640 CLI, 1280x860 Studio, 1280x860 Compare) and the source run for each shipped screenshot JPG (three 0.1.0 English screenshots plus two 0.2.0 Chinese screenshots).
+- `screenshots_manifest.json` — file names, byte sizes, SHA-256, dimensions (1280x640 CLI, 1296x938 Studio, 1296x938 Compare) and the source run for each shipped screenshot JPG (three English screenshots plus two Chinese screenshots, all re-captured 2026-12-28).
 - `manifest.json` — byte size and SHA-256 of every evidence file in this folder.
 
 ## Sanitization rules applied

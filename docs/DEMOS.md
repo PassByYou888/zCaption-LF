@@ -20,8 +20,8 @@ Runtime assumptions: the resident service is already listening on `ipc:caption` 
   .\zCaption_CLI.exe --image=..\demos\assets\park_dog.jpg --model=florence-2-base --task=caption
   ```
 - Options: `--image=<file>` (required), `--model=<id>` (default `ofa-cn-base`; use `ofa-cn-base`, `ofa-cn-large`, `mplug-cn-base` for Chinese, or an English id such as `florence-2-base` / `blip-base`), `--task=caption|detailed|more_detailed` (default `caption`), `--base=<repo root>`, `--endpoint=ipc:caption`, `--no-start` (attach only, never launch the service), `--info` (print service info and the model table), `--json=<path>`, `--log=<path>`.
-- Observed on the verification machine (English, 0.1.0 evidence): `A woman walking her dogs through the woods.` in 2.96 s inference / 2.98 s wall. The attached terminal-style evidence image is rendered from the real run log at `source-data/demo/1503_zCaption_CLI_run.log`.
-- Observed Chinese run (0.2.0): `--model=ofa-cn-base --task=caption` → `带着狗狗去旅行`, inference 5.90 s / wall 5.94 s; result and log in `source-data/demo/1503_zCaption_CLI_zh_result.json` / `_zh_run.log`; terminal-style screenshot `demos/screenshots/1503_pascal_cli_zh.jpg`.
+- Observed on the verification machine (English, re-captured 2026-12-28): `A woman walking her dogs through the woods.` in 2.42 s inference / 2.44 s wall. The attached terminal-style evidence image is rendered from the real run log at `source-data/demo/1503_zCaption_CLI_run.log`.
+- Observed Chinese run (re-captured 2026-12-28): `--model=ofa-cn-base --task=caption` → `带着狗狗去旅行`, inference 5.00 s / wall 5.04 s; result and log in `source-data/demo/1503_zCaption_CLI_zh_result.json` / `_zh_run.log`; terminal-style screenshot `demos/screenshots/1503_pascal_cli_zh.jpg`.
 - Result shape: see `source-data/demo/1503_zCaption_CLI_result.json`.
 
 ## 1504 — zCaption Studio
@@ -30,8 +30,8 @@ Runtime assumptions: the resident service is already listening on `ipc:caption` 
 - Purpose: one-click LCL window. Left: photo card with **Open image...**, two sample buttons and the decoded photo preview. Right: **Caption settings** (model chips `Florence-2-base`, `BLIP-base`, `OFA-CN-base` and granularity chips `caption`, `detailed`, `more_detailed`; BLIP and OFA-CN allow `caption` only. Other configured models, including `mplug-cn-base`, can be requested through the CLI `--model` switch), **Describe** button, caption result card, metrics (inference, round trip, image size), **Save JSON** button and status line. All text is at least 12 pt; the window is 1280 x 860.
 - Manual use: click a sample photo or **Open image...**, choose a granularity, click **Describe**; the sentence appears in the result card and the status line reports the model and timing.
 - Automation switches: `--auto` (load sample, run the selected task, capture the window, save JSON, exit), `--image=<file>`, `--model=<id>`, `--task=caption|detailed|more_detailed` (default `caption`), `--shot=<png path>`, `--json=<path>`, `--log=<path>`, `--endpoint=...`.
-- Observed (English, 0.1.0 evidence): Park dogs photo, Florence-2-base, `caption`; caption `A woman walking her dogs through the woods.`, inference 2.73 s; screenshot `demos/screenshots/1504_pascal_studio.jpg`.
-- Observed Chinese (0.2.0): `--auto --model=ofa-cn-base` → caption `带着狗狗去旅行`, inference 6.07 s, service v0.2.0 connected; screenshot `demos/screenshots/1504_pascal_studio_zh.jpg`; result/log in `source-data/demo/1504_zCaption_Studio_zh_result.json` / `_zh_run.log`.
+- Observed (English, re-captured 2026-12-28): Park dogs photo, Florence-2-base, `caption`; caption `A woman walking her dogs through the woods.`, inference 2.61 s; screenshot `demos/screenshots/1504_pascal_studio.jpg`.
+- Observed Chinese (re-captured 2026-12-28): `--auto --model=ofa-cn-base` → caption `带着狗狗去旅行`, inference 5.24 s, service v0.2.0 connected; screenshot `demos/screenshots/1504_pascal_studio_zh.jpg`; result/log in `source-data/demo/1504_zCaption_Studio_zh_result.json` / `_zh_run.log`.
 
 ## 1505 — zCaption Compare
 
@@ -42,7 +42,7 @@ Runtime assumptions: the resident service is already listening on `ipc:caption` 
   3. BLIP-base · `caption` (compact classic captioner)
   Each row shows its own status, timing and caption text; the left card keeps the photo visible for comparison.
 - Manual use: choose an image, click **Run compare**; rows fill in one by one. Automation switches: `--auto`, `--image=`, `--shot=`, `--json=`, `--log=`, `--endpoint=`.
-- Observed: three real rows in one `--auto` run (about 9.3 s inference in total; 2.89 s, 3.72 s, 2.73 s):
+- Observed (re-captured 2026-12-28): three real rows in one `--auto` run (about 11.3 s inference in total; 2.41 s, 3.17 s, 5.75 s):
   - `A woman walking her dogs through the woods.` (Florence-2-base · caption)
   - `In this image we can see a woman standing on the ground...` (Florence-2-base · detailed)
   - `a woman walking two dogs in a field` (BLIP-base · caption)

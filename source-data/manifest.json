@@ -3,53 +3,53 @@
   "files": [
     {
       "file": "source-data/demo/1503_zCaption_CLI_result.json",
-      "bytes": 809,
-      "sha256": "e6e738e19cfb3275ac65ac9675d05eb1ff163952b3f04d982db64f2c09f6a11c"
+      "bytes": 795,
+      "sha256": "6e694c12ae6b5ce4684b8310d75f774b03d43856a57cd5b025f7a273c5c4539b"
     },
     {
       "file": "source-data/demo/1503_zCaption_CLI_run.log",
-      "bytes": 1146,
-      "sha256": "78e9684e253b15033c0d75638a2da8c21bfc624765ccef9f96bb017d18b73d95"
+      "bytes": 1258,
+      "sha256": "445bd75548034d905e9cd63de6f36ffb23f7292bd0690ff599525d22a19acc87"
     },
     {
       "file": "source-data/demo/1503_zCaption_CLI_zh_result.json",
-      "bytes": 867,
-      "sha256": "1a29b820f7139ed7a357152688db0808db5bf491f76783254e0449ffb2c6542b"
+      "bytes": 765,
+      "sha256": "79adf4082d71be39701e025daf29ffe8577a35c9e707d1d89df02b1d14d9df99"
     },
     {
       "file": "source-data/demo/1503_zCaption_CLI_zh_run.log",
-      "bytes": 1218,
-      "sha256": "a1dc028e4c57e595bd45c07bf6534f9e4b203ac61a87b24a305df4b9279f6e9a"
+      "bytes": 1234,
+      "sha256": "fe85a8aa65704da34ec6772f36db6bacd523168534f14a2eb49e36fe31686b90"
     },
     {
       "file": "source-data/demo/1504_zCaption_Studio_result.json",
-      "bytes": 673,
-      "sha256": "79c06206b72b9cef3f06dc00ad67f7107bc93704bcfaf99c37c4eaaff402e94c"
+      "bytes": 605,
+      "sha256": "88fbdf48fec9a0020edebb688a9c2bcb8a3a0ef7b2f932409f4499512eaf487a"
     },
     {
       "file": "source-data/demo/1504_zCaption_Studio_run.log",
-      "bytes": 842,
-      "sha256": "94a8909c95cf64f0e926d639d95356b5a2a60ee241fb7584bea859f699e38880"
+      "bytes": 697,
+      "sha256": "a6c8fd14d01da69748170f77c8304b853b9ea6d4ff8c33b394a76d1cc1511696"
     },
     {
       "file": "source-data/demo/1504_zCaption_Studio_zh_result.json",
-      "bytes": 646,
-      "sha256": "f305c866ef560268f9491a4e92fdad0eeb36b0f0a54e2f2303683e9935e43f90"
+      "bytes": 575,
+      "sha256": "c3bfeb1551f8f1d4ff491e316d7a2a77a0f2bac440914905d0d0fd603c495d63"
     },
     {
       "file": "source-data/demo/1504_zCaption_Studio_zh_run.log",
-      "bytes": 901,
-      "sha256": "95ee9e5e0bdad7a816eca6055cded94e9a0ccf8dcc598611979955a9331895c0"
+      "bytes": 711,
+      "sha256": "70dc7337dde8a1ffdc60183188d1444b74cc9e16b008efb20d8147954c6e29b1"
     },
     {
       "file": "source-data/demo/1505_zCaption_Compare_result.json",
-      "bytes": 1704,
-      "sha256": "d5e24ff750ff65dc1ea873a111da629be54b3b74f09cde91f0f54788a4e3c8bb"
+      "bytes": 1606,
+      "sha256": "343aaf9acbd858a54c701bfa5a9edf9dc8e8ed998800b97d8906d7951a77f7eb"
     },
     {
       "file": "source-data/demo/1505_zCaption_Compare_run.log",
-      "bytes": 1109,
-      "sha256": "9e71794aee4379ca5fcde91a9456e0303d46e760168c09aa4b031cef4150e53d"
+      "bytes": 1006,
+      "sha256": "6c78cf984d8ff6de5fd2d004b27b1ae5c3aec0a438f2070c02419d22745cc77c"
     },
     {
       "file": "source-data/demo/all_models_7_cpu.json",
@@ -93,13 +93,13 @@
     },
     {
       "file": "source-data/README.md",
-      "bytes": 6348,
-      "sha256": "196b8f246cd912f472a1d8e778b68da2c69b1b502314ee1ab1f7dce0bb29ed2a"
+      "bytes": 6577,
+      "sha256": "4c314a68cdcd51eb2eddc17984e0fecee25d0315783fd20cda9926b146660a6b"
     },
     {
       "file": "source-data/screenshots_manifest.json",
-      "bytes": 2113,
-      "sha256": "e1bb061e5dd6026749cf1409a447b9798e7fe538493cb3c18ca8a4a350e90e59"
+      "bytes": 2061,
+      "sha256": "ca9fd8da5a6a92f49b5fb4713478dcaa54c2abe15d07eb184e376a5217d133ab"
     }
   ]
 }

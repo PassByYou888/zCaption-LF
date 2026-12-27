@@ -1,6 +1,6 @@
 {
   "ok" : true,
-  "image" : "<data-root>/assets/park_dog.jpg",
+  "image" : "demos/assets/park_dog.jpg",
   "status" : "All 3 rows done - compare below",
   "service" : "zCaption-LF service already running at ipc:caption",
   "row1_data" : {
@@ -10,8 +10,8 @@
     "task" : "caption",
     "device" : "cpu",
     "caption" : "A woman walking her dogs through the woods.",
-    "elapsed_ms" : 2.8924000000000001E+003,
-    "wall_ms" : 2.9089000000000001E+003,
+    "elapsed_ms" : 2.4071999999999998E+003,
+    "wall_ms" : 2.4261999999999998E+003,
     "image_width" : 1280,
     "image_height" : 853,
     "error_code" : "",
@@ -24,8 +24,8 @@
     "task" : "detailed",
     "device" : "cpu",
     "caption" : "In this image we can see a woman standing on the ground and holding the belts of the dogs. We can also see some grass, a group of trees and the sky which looks cloudy.",
-    "elapsed_ms" : 3.7229000000000001E+003,
-    "wall_ms" : 3.7373000000000002E+003,
+    "elapsed_ms" : 3.1696999999999998E+003,
+    "wall_ms" : 3.1918000000000002E+003,
     "image_width" : 1280,
     "image_height" : 853,
     "error_code" : "",
@@ -38,15 +38,15 @@
     "task" : "caption",
     "device" : "cpu",
     "caption" : "a woman walking two dogs in a field",
-    "elapsed_ms" : 2.7324000000000001E+003,
-    "wall_ms" : 2.7878000000000002E+003,
+    "elapsed_ms" : 5.7463999999999996E+003,
+    "wall_ms" : 1.6805400000000001E+004,
     "image_width" : 1280,
     "image_height" : 853,
     "error_code" : "",
     "error_message" : ""
   },
   "evidence" : {
-    "screenshot" : "<repo>/Binary/_1505_zCaption_Compare_screen.png",
-    "screenshot_detail" : "True 1280x860"
+    "screenshot" : "<repo>",
+    "screenshot_detail" : "True 1296x938"
   }
 }
