@@ -5,11 +5,12 @@ program zCaption_Compare;
 
 uses
   Interfaces, Forms, zCaptionCompare.Form;
+{$R *.res}
 
 var
   CompareForm: TzCaptionCompareForm;
 begin
-  RequireDerivedFormResource := False;
+  RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'zCaption Compare';

@@ -5,11 +5,12 @@ program zCaption_Studio;
 
 uses
   Interfaces, Forms, zCaptionStudio.Form;
+{$R *.res}
 
 var
   StudioForm: TzCaptionStudioForm;
 begin
-  RequireDerivedFormResource := False;
+  RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'zCaption Studio';

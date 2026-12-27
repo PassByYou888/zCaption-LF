@@ -9,6 +9,7 @@ object CaptionCompareForm: TzCaptionCompareForm
   Color = 1446696
   DoubleBuffered = True
   Font.Height = -17
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   KeyPreview = True
   Position = poScreenCenter
@@ -31,6 +32,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = 'zCaption Compare'
       Font.Color = clWhite
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -41,6 +43,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = 'One image · 3 configs · LingoFuse ipc:caption · Pascal / LCL'
       Font.Color = 10079487
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -53,6 +56,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = 'Ready'
       Font.Color = clWhite
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
       WordWrap = False
@@ -64,6 +68,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Height = 48
       Caption = 'Run compare'
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       OnClick = BtnRerunClick
@@ -87,6 +92,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = 'Compare image'
       Font.Color = clWhite
       Font.Height = -19
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -109,6 +115,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = 'No image loaded'
       Font.Color = 14737632
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
       WordWrap = True
@@ -159,6 +166,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = 'Comparison'
       Font.Color = clWhite
       Font.Height = -21
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -169,6 +177,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = '1. Florence-2-base · caption'
       Font.Color = clWhite
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -189,6 +198,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = '2. Florence-2-base · detailed'
       Font.Color = clWhite
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -209,6 +219,7 @@ object CaptionCompareForm: TzCaptionCompareForm
       Caption = '3. BLIP-base · caption'
       Font.Color = clWhite
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False

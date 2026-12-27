@@ -9,6 +9,7 @@ object CaptionStudioForm: TzCaptionStudioForm
   Color = 1446696
   DoubleBuffered = True
   Font.Height = -17
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   KeyPreview = True
   Position = poScreenCenter
@@ -31,6 +32,7 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'zCaption Studio'
       Font.Color = clWhite
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -41,6 +43,7 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'Connecting to service...'
       Font.Color = 10079487
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -70,6 +73,7 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'No image loaded'
       Font.Color = 14737632
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -119,6 +123,7 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'Model'
       Font.Color = clWhite
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -129,6 +134,7 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'Task'
       Font.Color = clWhite
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -142,6 +148,7 @@ object CaptionStudioForm: TzCaptionStudioForm
       Caption = 'Ready'
       Font.Color = clWhite
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
       WordWrap = True
@@ -219,6 +226,7 @@ object CaptionStudioForm: TzCaptionStudioForm
       Height = 56
       Caption = 'Describe image'
       Font.Height = -19
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       OnClick = BtnRunClick
@@ -234,6 +242,7 @@ object CaptionStudioForm: TzCaptionStudioForm
       ScrollBars = ssVertical
       TabOrder = 7
       Font.Height = -19
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       WordWrap = True
